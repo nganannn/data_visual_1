@@ -1,12 +1,12 @@
 # RQ3 - Community interpretation and cross-selling
 
-Louvain configuration provided by notebook 05: T10_CoCount, gamma=1. Refit train + validation invoices: 15,818; test invoices: 3,955; cutoff: 2011-10-26 13:27:00.
+Louvain configuration provided by notebook 05: T02_CoCount, gamma=1. Refit train + validation invoices: 15,818; test invoices: 3,955; cutoff: 2011-10-26 13:27:00.
 Invoice date is the latest line timestamp (invoice completion). 42 invoices have multiple line timestamps. Equal timestamps stay in the same split; every training line predates the cutoff.
 Evaluated 3,578 multi-type test invoices. Excluded 377 single-type invoices because no other type can be recovered.
 
 ## Model selection
 
-Notebook 03 defines 11,863 train, 3,955 validation and 3,955 test invoices. Notebook 05 searched 15 graph configurations using train-only graphs and 20-seed medoid Louvain. Select the shared configuration by the unrounded minimum of the two algorithms' RoundRobin validation Recall@10. Tie-break by training coverage, minimum training Q, lower T, then weight order. RQ2 refits both algorithms on train + validation; RQ3 consumes only its Louvain partition. Candidate ranking remains Jaccard across graph weighting schemes. No test score enters selection.
+Notebook 03 defines 11,863 train, 3,955 validation and 3,955 test invoices. Notebook 05 searched 15 graph configurations using train-only graphs and 20-seed medoid Louvain. Select the shared configuration by Max-Min Stability: the unrounded minimum of Greedy Data ARI, Louvain Data ARI and Louvain Seed ARI. Validation RoundRobin Recall@10 is supplementary only. Tie-break by training coverage, minimum training Q, lower T, then weight order. RQ2 refits both algorithms on train + validation; RQ3 consumes only its Louvain partition. Candidate ranking remains Jaccard across graph weighting schemes. No test score enters selection.
 
 ## Interpretation
 
@@ -24,12 +24,12 @@ For each multi-type future invoice, one anchor is selected by a fixed SHA-256 ru
 
 | Algorithm | Method | K | Precision | Recall | HitRate | NDCG | CatalogCoverage |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Louvain | JaccardRank | 5 | 0.16473 | 0.08980 | 0.51034 | 0.19395 | 0.61319 |
-| Louvain | JaccardRank | 10 | 0.14019 | 0.13636 | 0.63779 | 0.18998 | 0.67023 |
+| Louvain | JaccardRank | 5 | 0.16316 | 0.08941 | 0.50643 | 0.19206 | 0.68806 |
+| Louvain | JaccardRank | 10 | 0.13930 | 0.13613 | 0.63471 | 0.18872 | 0.78610 |
 | Louvain | Popularity | 5 | 0.26998 | 0.12386 | 0.69788 | 0.30490 | 0.01070 |
 | Louvain | Popularity | 10 | 0.21247 | 0.18012 | 0.79346 | 0.27930 | 0.01961 |
-| Louvain | RoundRobin | 5 | 0.15757 | 0.08084 | 0.50419 | 0.18491 | 0.57219 |
-| Louvain | RoundRobin | 10 | 0.14139 | 0.13062 | 0.65484 | 0.18552 | 0.64528 |
+| Louvain | RoundRobin | 5 | 0.15511 | 0.08029 | 0.49832 | 0.18251 | 0.64528 |
+| Louvain | RoundRobin | 10 | 0.13974 | 0.13034 | 0.65484 | 0.18380 | 0.75758 |
 
 ## Limitations
 
@@ -38,3 +38,13 @@ Notebook 05 owns train/validation search, locking and refitting. This notebook r
 ## Outputs
 
 Tables: outputs/rq3_cross_selling/tables. Figures: outputs/rq3 (PNG only). Reproduce: python scripts/rq3_cross_selling.py.
+
+## Change from the previous Recall-selected model
+
+Previous T10 and current stability-selected model use the same historical test invoices and recommendation definitions. This is exploratory, not an independent new test.
+
+             RecallBefore  HitRateBefore  NDCGBefore  CatalogCoverageBefore  RecallAfter  HitRateAfter  NDCGAfter  CatalogCoverageAfter  RecallDelta  HitRateDelta   NDCGDelta  CatalogCoverageDelta
+Method
+JaccardRank    0.13635548     0.63778647  0.18997878             0.67023173   0.13613328    0.63471213 0.18871612            0.78609626  -0.00022220   -0.00307434 -0.00126266            0.11586453
+Popularity     0.18011821     0.79346003  0.27929649             0.01960784   0.18011821    0.79346003 0.27929649            0.01960784   0.00000000    0.00000000  0.00000000            0.00000000
+RoundRobin     0.13061875     0.65483510  0.18552192             0.64527629   0.13033548    0.65483510 0.18379880            0.75757576  -0.00028328    0.00000000 -0.00172312            0.11229947

@@ -1,10 +1,13 @@
 {
   "producer": "05_rq2_benchmark_tuning.ipynb",
-  "configuration": "T10_CoCount",
-  "threshold": 10,
+  "configuration": "T02_CoCount",
+  "threshold": 2,
   "weight": "CoCount",
-  "validation_score": 0.11383479132971393,
-  "objective": "max min(Greedy RoundRobin validation Recall@10, Louvain RoundRobin validation Recall@10)",
+  "stability_score": 0.8636638946432404,
+  "objective": "max min(GreedyDataARI,LouvainDataARI,LouvainSeedARI)",
+  "tie_breaks": "training active coverage descending; min training Q descending; lower T; CoCount/Jaccard/Lift order",
+  "validation_score": 0.09923307074907071,
+  "validation_role": "supplementary RoundRobin Recall@10; never used for configuration selection",
   "split_sha256": "846386a38b7c2aef8895abc9fc8d06d630a0dc47e9b80124ddd6e42418f1ea62",
   "source_sha256": "ed81cd2030bac47406f48ac3e5a784e166c70d40cf1d171e9dad526e46fece99",
   "test_used_for_selection": false

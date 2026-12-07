@@ -21,20 +21,25 @@ import network_utils as utils
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs/rq2_temporal"
 FIG = ROOT / "outputs/rq2"
-PROTOCOL = {"revision": "rq3_nested_temporal_v2", "train_fraction": 0.6, "validation_fraction":0.2, "anchor_seed": 42,
+# Preserve the original fitting fingerprint so a selection-only change reuses experiments.
+FIT_PROTOCOL = {"revision": "rq3_nested_temporal_v2", "train_fraction": 0.6, "validation_fraction":0.2, "anchor_seed": 42,
             "top_k": [5, 10], "gamma": 1, "louvain_seeds": list(range(20)),
             "candidate_rule": "verified direct neighbors retained by training CoCount threshold",
             "selection":"max min(Greedy RoundRobin validation Recall@10, Louvain RoundRobin validation Recall@10)",
             "selection_ties":"training active coverage descending; min training Q descending; lower T; CoCount/Jaccard/Lift order",
             "temporal_status": "03 split; train/validation selection; refit train+validation; final test only",
             "test_previously_inspected":True}
+PROTOCOL = {**FIT_PROTOCOL, "revision": "max_min_stability_v1",
+            "selection": "max min(GreedyDataARI,LouvainDataARI,LouvainSeedARI)",
+            "validation_role": "supplementary RoundRobin Recall@10; never used for configuration selection",
+            "temporal_status": "03 split; train-only stability selection; refit train+validation; test evaluation"}
 
 
 def save_table(name, rows):
     frame = rows if isinstance(rows, pd.DataFrame) else pd.DataFrame(rows)
     keep = {"rq2_all_metrics", "configuration_selection", "community_size_distribution",
             "data_stability_results", "louvain_seed_results", "validation_algorithm_metrics",
-            "large_basket_sensitivity"}
+            "refit_seed_results", "refit_algorithm_metrics", "selected_community_summary"}
     if name in keep or (name == "failed_configurations" and not frame.empty):
         frame.to_csv(OUT / "tables" / f"{name}.csv", index=False, encoding="utf-8-sig")
     return frame
@@ -208,7 +213,7 @@ def fitted_partition(graph, ids, algorithm, cache_path, signature):
 
 def data_signature(baskets, timeline, ids):
     """Model selection fingerprints contain permitted past data only, not test values."""
-    digest = hashlib.sha256(json.dumps({"protocol":PROTOCOL,"ids":ids,"networkx":nx.__version__},sort_keys=True).encode())
+    digest = hashlib.sha256(json.dumps({"protocol":FIT_PROTOCOL,"ids":ids,"networkx":nx.__version__},sort_keys=True).encode())
     for frame in [baskets.sort_values(["InvoiceNo","ProductGroupID"]),
                   timeline[["InvoiceNo","InvoiceDate"]].sort_values("InvoiceNo")]:
         digest.update(pd.util.hash_pandas_object(frame,index=False).values.tobytes())
@@ -259,58 +264,49 @@ def fit_configurations_parallel(counts, ids, signature, workers=3):
             time.sleep(0.5)
 
 
-def select_configuration(train, validation, baskets, lookup):
+def select_configuration(selection):
+    """Rank train-only stability, retaining the benchmark's eligibility rules."""
+    eligible = selection.loc[selection.EvaluableNondegenerate & selection.S.notna()]
+    assert len(selection) == 15 and selection.Config.is_unique
+    if eligible.empty:
+        raise RuntimeError("No computationally evaluable nondegenerate shared configuration.")
+    return eligible.sort_values(
+        ["S", "ActiveCoverage", "MinimumModularity", "Threshold", "WeightOrder"],
+        ascending=[False, False, False, True, True]).iloc[0]
+
+
+def validation_diagnostics(train, validation, baskets, lookup):
+    """Reuse matching validation results, independently of the selection policy."""
     fit_baskets = baskets[baskets.InvoiceNo.isin(train.InvoiceNo)].copy()
     ids = sorted(fit_baskets.ProductGroupID.unique())
-    signature = data_signature(baskets[baskets.InvoiceNo.isin(pd.concat([train.InvoiceNo,validation.InvoiceNo]))],
-                               pd.concat([train,validation]),ids)
+    signature = data_signature(baskets, pd.concat([train, validation]), ids)
     cache = OUT / "partitions/configuration_selection.pkl"
     if cache.exists():
-        cached = utils.read(cache)
-        if cached["signature"] == signature:
-            save_table("configuration_validation_results",cached["selection"])
-            save_table("validation_algorithm_metrics",cached["metrics"])
-            return cached["selection"].loc[lambda x:x.Selected].iloc[0]
-    counts = utils.counts(fit_baskets,ids,train.InvoiceNo.to_numpy())
-    fit_configurations_parallel(counts,ids,signature)
-    freq = dict(zip(ids,map(int,counts["freq"])))
-    rows, evaluations, seed_rows = [], [], []
-    for weight in utils.METRICS:
-        for threshold in utils.THRESHOLDS:
-            cid = utils.config_id(threshold,weight)
-            print(f"Validation search: {cid} (train only; test excluded)",flush=True)
-            graph = utils.make_graph(counts,threshold,weight,ctx={"ids":ids})
-            candidate_maps, fit_metrics = {}, {}
-            for algorithm in ["Greedy","Louvain"]:
-                path = OUT / "partitions" / f"tuning_{algorithm.lower()}_{cid}.pkl"
-                partition,seeds = fitted_partition(graph,ids,algorithm,path,signature+cid)
-                seed_rows.extend([{**r,"Config":cid,"Stage":"train_selection"} for r in seeds])
-                fit_metrics[algorithm] = training_metrics(graph,partition)
-                member = {n:i+1 for i,group in enumerate(partition) for n in group}
-                candidates = pd.DataFrame(candidate_rows(graph,counts,ids,member,algorithm,lookup))
-                candidate_maps[algorithm]=(candidates,member)
-            metrics,_ = evaluate(validation,freq,ids,lookup,candidate_maps,persist=False,only_round_robin=True)
-            metrics["Config"]=cid
+        cached = read(cache)
+        if cached.get("signature") == signature:
+            results = pd.DataFrame(cached["metrics"])
+            assert len(results) == 60 and results.Config.nunique() == 15
+            return save_table("validation_algorithm_metrics", results)
+    counts = utils.counts(fit_baskets, ids, train.InvoiceNo.to_numpy())
+    fit_configurations_parallel(counts, ids, signature)
+    freq = dict(zip(ids, map(int, counts["freq"])))
+    evaluations = []
+    for weight in METRICS:
+        for threshold in THRESHOLDS:
+            cid = config_id(threshold, weight)
+            graph = make_graph(counts, threshold, weight, ctx={"ids": ids})
+            maps = {}
+            for name in ["Greedy", "Louvain"]:
+                path = OUT / "partitions" / f"tuning_{name.lower()}_{cid}.pkl"
+                partition, _ = fitted_partition(graph, ids, name, path, signature + cid)
+                member = {n: i + 1 for i, group in enumerate(partition) for n in group}
+                maps[name] = (pd.DataFrame(candidate_rows(graph, counts, ids, member, name, lookup)), member)
+            metrics, _ = evaluate(validation, freq, ids, lookup, maps, persist=False, only_round_robin=True)
+            metrics["Config"] = cid
             evaluations.extend(metrics.to_dict("records"))
-            values = metrics[metrics.K.eq(10)].set_index("Algorithm").Recall
-            active = sum(graph.degree(n)>0 for n in graph)
-            valid = graph.size(weight="weight")>0 and all(m["Nondegenerate"] for m in fit_metrics.values())
-            rows.append({"Config":cid,"Threshold":threshold,"Weight":weight,
-                         "GreedyValidationRecall10":values["Greedy"],"LouvainValidationRecall10":values["Louvain"],
-                         "Score":min(values["Greedy"],values["Louvain"]),"Eligible":valid,
-                         "TrainActiveCoverage":active/len(ids),"MinTrainQ":min(m["Modularity"] for m in fit_metrics.values()),
-                         "WeightOrder":utils.METRICS.index(weight),"TrainNodes":len(ids),"TrainEdges":graph.number_of_edges()})
-    selection=pd.DataFrame(rows)
-    ranked=selection[selection.Eligible].sort_values(["Score","TrainActiveCoverage","MinTrainQ","Threshold","WeightOrder"],
-                                                    ascending=[False,False,False,True,True])
-    assert len(ranked), "No nondegenerate validation configuration."
-    selection["Selected"]=selection.Config.eq(ranked.iloc[0].Config)
-    selection=selection.sort_values(["Selected","Score"],ascending=[False,False])
-    save_table("configuration_validation_results",selection)
-    save_table("validation_algorithm_metrics",evaluations)
-    save_table("validation_seed_results",seed_rows)
-    utils.dump(cache,{"signature":signature,"selection":selection,"metrics":evaluations})
-    return selection.loc[selection.Selected].iloc[0]
+    utils.dump(cache, {"signature": signature, "metrics": evaluations,
+                       "role": "validation diagnostics only; selection labels are not consumed"})
+    return save_table("validation_algorithm_metrics", evaluations)
 
 
 
@@ -656,6 +652,8 @@ def community_summaries(g, records, cid):
                 external[j] += w
         for i, c in enumerate(p, 1):
             rows.append({"Config": cid, "Algorithm": name, "Community": i, "Size": len(c),
+                "ActiveNodes": sum(g.degree(n) > 0 for n in c),
+                "Isolates": sum(g.degree(n) == 0 for n in c),
                 "InternalEdgeWeight": internal[i], "InternalWeightedDegree": 2 * internal[i],
                 "ExternalIncidentWeight": external[i]})
     return table("selected_community_summary", rows)
@@ -717,23 +715,37 @@ def prepare():
 
 
 def select_and_lock(metrics, selection):
-    ctx=context()
-    raw,baskets,timeline,split,meta=load_partitions()
-    train=timeline[timeline.Split.eq("train")]; validation=timeline[timeline.Split.eq("validation")]
-    past=timeline[timeline.Split.ne("test")]
-    lookup=raw[raw.InvoiceNo.isin(past.InvoiceNo)].drop_duplicates("ProductGroupID").set_index("ProductGroupID").ProductGroup.to_dict()
-    selected=select_configuration(train,validation,baskets[baskets.InvoiceNo.isin(past.InvoiceNo)],lookup)
-    validation_table=read(OUT/"partitions/configuration_selection.pkl")["selection"]
-    selection=selection.drop(columns="Selected").merge(validation_table[["Config","Score","GreedyValidationRecall10","LouvainValidationRecall10","Selected"]],on="Config",validate="one_to_one")
-    selection=selection.rename(columns={"Score":"ValidationScore"})
-    table("configuration_selection",selection)
-    winner=selection.loc[selection.Selected].iloc[0]
-    assert winner.Config==selected.Config
-    lock={"producer":"05_rq2_benchmark_tuning.ipynb","configuration":winner.Config,"threshold":int(winner.Threshold),"weight":winner.Weight,
-          "validation_score":float(winner.ValidationScore),"objective":PROTOCOL["selection"],
-          "split_sha256":meta["split_sha256"],"source_sha256":meta["source_sha256"],"test_used_for_selection":False}
-    write_json(OUT/"configuration_lock.json",lock)
-    print(f"Locked {winner.Config}; test excluded from selection.",flush=True)
+    selected = select_configuration(selection)
+    raw, baskets, timeline, split, meta = load_partitions()
+    train = timeline[timeline.Split.eq("train")]
+    validation = timeline[timeline.Split.eq("validation")]
+    past = timeline[timeline.Split.ne("test")]
+    lookup = raw[raw.InvoiceNo.isin(past.InvoiceNo)].drop_duplicates("ProductGroupID").set_index("ProductGroupID").ProductGroup.to_dict()
+    diagnostic = validation_diagnostics(train, validation, baskets[baskets.InvoiceNo.isin(past.InvoiceNo)], lookup)
+    recalls = diagnostic.loc[diagnostic.K.eq(10)].pivot(index="Config", columns="Algorithm", values="Recall")
+    recalls = recalls.rename(columns={"Greedy": "GreedyValidationRecall10", "Louvain": "LouvainValidationRecall10"})
+    selection = selection.drop(columns=["Selected", "ValidationScore", "GreedyValidationRecall10", "LouvainValidationRecall10"], errors="ignore").merge(recalls, on="Config", validate="one_to_one")
+    selection["ValidationScore"] = selection[["GreedyValidationRecall10", "LouvainValidationRecall10"]].min(axis=1)
+    selection["Selected"] = selection.Config.eq(selected.Config)
+    table("configuration_selection", selection)
+    winner = selection.loc[selection.Selected].iloc[0]
+    selected_metrics = metrics.loc[metrics.Config.eq(winner.Config)].set_index("Algorithm")
+    score = min(selected_metrics.loc["Greedy", "DataARI"], selected_metrics.loc["Louvain", "DataARI"], selected_metrics.loc["Louvain", "SeedARI"])
+    assert score == winner.S
+    lock = {"producer": "05_rq2_benchmark_tuning.ipynb", "configuration": winner.Config,
+            "threshold": int(winner.Threshold), "weight": winner.Weight,
+            "stability_score": float(winner.S), "objective": PROTOCOL["selection"],
+            "tie_breaks": PROTOCOL["selection_ties"],
+            "validation_score": float(winner.ValidationScore), "validation_role": PROTOCOL["validation_role"],
+            "split_sha256": meta["split_sha256"], "source_sha256": meta["source_sha256"],
+            "test_used_for_selection": False}
+    write_json(OUT / "configuration_lock.json", lock)
+    dump(OUT / "partitions/configuration_selection_stability.pkl",
+         {"revision": PROTOCOL["revision"], "lock": lock, "selection": selection})
+    write_json(OUT / "logs/protocol.json", {"protocol": PROTOCOL, "stability_samples": 10,
+               "sample_fraction": .8, "fitting_split": "train", "counts": meta["counts"],
+               "producer": "05_rq2_benchmark_tuning.ipynb"})
+    print(f"Locked {winner.Config}; Max-Min Stability={winner.S:.16f}; test excluded.", flush=True)
     return selection, winner, lock
 
 
@@ -751,8 +763,16 @@ def refit_locked_model(lock):
         assert set().union(*partition)==set(ids)
         partitions[name]=partition; seeds.extend(stats)
     table("refit_seed_results",seeds)
+    active = {n for n, degree in graph.degree() if degree > 0}
+    table("refit_algorithm_metrics", [
+        {**graph_metrics(graph), "Algorithm": name, **training_metrics(graph, partition),
+         "Communities": len(partition),
+         "ActiveCommunities": sum(bool(group & active) for group in partition),
+         "LargestCommunitySize": max(map(len, partition)),
+         "SingletonShare": sum(len(group) == 1 for group in partition) / len(ids)}
+        for name, partition in partitions.items()])
     model={"producer":"05_rq2_benchmark_tuning.ipynb","lock":lock,"model_signature":model_signature,
-           "graph":graph,"counts":c,"ids":ids,"lookup":{n:lookup[n] for n in ids},"partitions":partitions,
+           "graph":graph,"graph_sha256":graph_hash(graph),"counts":c,"ids":ids,"lookup":{n:lookup[n] for n in ids},"partitions":partitions,
            "seed_statistics":seeds,"fit_invoice_ids":sorted(past.InvoiceNo),"source_sha256":meta["source_sha256"],
            "split_sha256":meta["split_sha256"],"fit_split":"train+validation"}
     path=OUT/"models_for_rq3.pkl"
@@ -772,25 +792,31 @@ def export_results(metrics, selection, records, winner, model):
     _,_,timeline,_,meta=load_partitions()
     train=timeline[timeline.Split.eq("train")]; validation=timeline[timeline.Split.eq("validation")]
     past=timeline[timeline.Split.ne("test")]; ids=model["ids"]
-    sensitivity_result=sensitivity(records,winner)
     from temporal_rq2_figures import generate
-    generate(metrics,selection,records,winner,sensitivity_result)
+    generate(metrics,selection,records,winner)
     comparison=metrics.loc[metrics.Config.eq(winner.Config)]
+    refit_comparison = pd.read_csv(OUT / "tables/refit_algorithm_metrics.csv")
     summary=["# Temporal RQ2 benchmark and handoff to RQ3","",
       f"Train: {len(train):,} invoices / {len(ctx['ids'])} types. Validation: {len(validation):,} invoices. Test excluded from fitting and selection.",
-      f"Selected **{winner.Config}**, validation max-min RoundRobin Recall@10={winner.ValidationScore:.8f}.",
+      f"Selected **{winner.Config}**, Max-Min Stability S={winner.S:.16f}. Supplementary validation min Recall@10={winner.ValidationScore:.8f}.",
       "15 graph configurations; gamma=1. Each train graph uses 20 Louvain seeds (ARI medoid) and 10 identical 80% train-invoice subsamples for both algorithms.",
-      "DataARI and SeedARI describe training stability. S=min(GreedyDataARI,LouvainDataARI,LouvainSeedARI) is a diagnostic; selection uses held-out validation Recall@10, not S or test outcomes.",
+      "Selection maximizes S=min(GreedyDataARI,LouvainDataARI,LouvainSeedARI), using unrounded train-only stability. Ties use active coverage, minimum Q, lower T, then CoCount/Jaccard/Lift. Validation Recall@10 is supplementary and never selects the configuration.",
       "The locked configuration is refitted on train+validation and exported to models_for_rq3.pkl. Notebook 06 only interprets that model and evaluates test.",
       "","## Selected training graph", "", comparison.to_string(index=False),
+      "","## Train + validation refit", "", refit_comparison.to_string(index=False),
+      "Only communities containing active nodes are interpreted; isolated singletons are reported separately.",
       "","## Limitations","",
       "The historical test period was previously inspected; a new period is needed for a prospective confirmatory claim. The manual description-based taxonomy is treated as frozen metadata; historical availability is not independently established. Stability is not accuracy, and basket recovery is not causal revenue uplift.",
       "","Figures: outputs/rq2 (PNG only). Tables and model: outputs/rq2_temporal."]
     (OUT/"RQ2_RESULTS_SUMMARY.md").write_text("\n".join(summary),encoding="utf-8")
     write_json(OUT/"run_manifest.json",{"producer":"05_rq2_benchmark_tuning.ipynb","validation":"PASS","configuration":winner.Config,
        "source_sha256":meta["source_sha256"],"split_sha256":meta["split_sha256"],"script_sha256":utils.sha(Path(__file__)),
+       "objective":PROTOCOL["selection"], "stability_score":float(winner.S), "graph_sha256":graph_hash(model["graph"]),
        "model_sha256":utils.sha(OUT/"models_for_rq3.pkl"),"selection_train_invoices":len(train),"validation_invoices":len(validation),
-       "refit_invoices":len(past),"train_nodes":len(ctx["ids"]),"refit_nodes":len(ids),"test_used":False})
+       "refit_invoices":len(past),"train_nodes":len(ctx["ids"]),"refit_nodes":len(ids),"test_used":False,
+       "outputs": sorted(str(path.relative_to(ROOT)).replace("\\", "/") for path in
+                         list(FIG.glob("*.png")) + list((OUT / "tables").glob("*.csv")) +
+                         [OUT / "configuration_lock.json", OUT / "models_for_rq3.pkl", OUT / "RQ2_RESULTS_SUMMARY.md"])})
     print("Notebook 05 report and model handoff complete; test has not been evaluated here.",flush=True)
 
 

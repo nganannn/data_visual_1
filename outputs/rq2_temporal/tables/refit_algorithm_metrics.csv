@@ -1,0 +1,3 @@
+﻿Config,Threshold,Weight,Nodes,Edges,ActiveNodes,ActiveCoverage,Isolates,Components,GraphSHA256,Algorithm,Modularity,Nondegenerate,Communities,ActiveCommunities,LargestCommunitySize,SingletonShare
+T02_CoCount,2,CoCount,587,114817,571,0.9727427597955707,16,17,eeaaf46a8fd3af3969a43768ffbf0f8ea68b716ed2fba4caf4b8d5e84fc826cf,Greedy,0.04147345000878869,True,19,3,298,0.027257240204429302
+T02_CoCount,2,CoCount,587,114817,571,0.9727427597955707,16,17,eeaaf46a8fd3af3969a43768ffbf0f8ea68b716ed2fba4caf4b8d5e84fc826cf,Louvain,0.045294376949007696,True,20,4,216,0.027257240204429302

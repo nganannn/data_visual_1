@@ -40,7 +40,9 @@ Hóa đơn được chia theo thời gian: **60% train – 20% validation – 20
 
 Notebook 05 thử **15 cấu hình**: ngưỡng đồng mua `T ∈ {1, 2, 5, 10, 20}` kết hợp với ba trọng số **CoCount, Jaccard, Lift**. Hai thuật toán dùng resolution bằng `1`. Độ ổn định được kiểm tra bằng 20 seed Louvain và 10 mẫu chứa 80% hóa đơn train.
 
-Cấu hình chung được chọn bằng cách tối đa hóa giá trị nhỏ hơn giữa Recall@10 trên validation của hai thuật toán với gợi ý Round-Robin. Modularity, Data ARI, Seed ARI, số cộng đồng, kích thước cộng đồng và tỷ lệ singleton được dùng để phân tích kết quả.
+Cấu hình chung được chọn bằng **Max–Min Stability** trên train: `S = min(Greedy Data ARI, Louvain Data ARI, Louvain Seed ARI)`. Xếp theo S chưa làm tròn; nếu bằng nhau, ưu tiên độ phủ nút có liên kết cao hơn, modularity nhỏ nhất của hai thuật toán cao hơn, T thấp hơn, rồi thứ tự CoCount/Jaccard/Lift. Giữ điều kiện cấu hình hợp lệ, không suy biến. **Recall@10 trên validation chỉ là chỉ số bổ sung**, không dùng để chọn cấu hình.
+
+Báo cáo riêng số cộng đồng tổng, cộng đồng chứa nút có liên kết và nút cô lập. Các nhóm chỉ có nút cô lập không được diễn giải thành cộng đồng sản phẩm có ý nghĩa.
 
 Sau khi chốt cấu hình, hai thuật toán được chạy lại trên **train + validation**. Notebook 06 nhận phân hoạch **Louvain** này để xác định sản phẩm chủ chốt, minh họa các cặp bán chéo tiềm năng và đánh giá trên test. Test không được dùng để chọn cấu hình.
 
@@ -58,6 +60,8 @@ Sau khi chốt cấu hình, hai thuật toán được chạy lại trên **trai
 | `online_retail.Report/`, `online_retail.SemanticModel/` | Định nghĩa báo cáo và mô hình Power BI                |
 
 ## Giới hạn diễn giải
+
+Notebook hiện tại dùng `community_pipeline.py` và `temporal_rq2_figures.py`; `rq2_benchmark.py` và `rq2_figures.py` lưu quy trình cũ. Kết quả T10 trước khi đổi tiêu chí được giữ tại `outputs/rq2_temporal/history/recall_selection_T10/`. Không chạy thêm thí nghiệm loại giỏ lớn; hình phân tích đó được giữ trong lịch sử.
 
 Kết quả mang tính thăm dò: giai đoạn test từng được xem trong phân tích trước.
 Liên hệ đồng mua và khôi phục giỏ hàng không chứng minh tăng doanh thu bán chéo.

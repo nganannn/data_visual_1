@@ -43,7 +43,7 @@ def plot_workflow():
     box(8.6, 3.35, "RQ2: train-only networks", "5 thresholds x 3 weights; Greedy / Louvain")
     arrow((10.2,5.25),(6,4.5)); arrow((10.2,5.25),(1.8,4.5))
     arrow((7.7,3.88),(8.5,3.88))
-    box(8.6, 1.25, "Validation and configuration lock", "Max-min validation Recall@10", "#FFF0DF")
+    box(8.6, 1.25, "Stability and configuration lock", "Max-min ARI; validation as diagnostic", "#FFF0DF")
     box(4.4, 1.25, "Refit locked Louvain", "Train + validation; no test fitting", "#FFF0DF")
     box(.2, 1.25, "RQ3: interpretation and test", "Key types; candidates; frozen recommendations", "#E8F4EA")
     arrow((10.2,3.25),(10.2,2.4)); arrow((8.5,1.78),(7.7,1.78)); arrow((4.3,1.78),(3.5,1.78))
@@ -148,7 +148,7 @@ def plot_grouping_examples():
     return save_paper_figure(fig,ROOT/"outputs/rq1/product_grouping_examples.png")
 
 
-def generate(metrics, selection, records, winner, sensitivity):
+def generate(metrics, selection, records, winner):
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.5, "axes.titlesize": 8,
         "axes.labelsize": 7.5, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 6.5,
         "figure.facecolor": "white", "axes.facecolor": "white", "savefig.facecolor": "white",
@@ -238,12 +238,12 @@ def generate(metrics, selection, records, winner, sensitivity):
             ax.add_patch(Rectangle(box, .96, .96, fill=False, edgecolor="black", linewidth=1.3))
         return image
 
-    score_values = matrix(selection, "ValidationScore")
+    score_values = matrix(selection, "S")
     # Non-evaluable observations remain N/A; descriptive degenerate scores are retained in CSV.
-    eligible_values = matrix(selection.assign(ValidationScore=selection.ValidationScore.where(selection.EvaluableNondegenerate)), "ValidationScore")
+    eligible_values = matrix(selection.assign(S=selection.S.where(selection.EvaluableNondegenerate)), "S")
     fig, ax = plt.subplots(figsize=(3.5, 2.35))
-    image = heat(ax, eligible_values, "Validation configuration selection")
-    fig.colorbar(image, ax=ax, label="Minimum validation Recall@10")
+    image = heat(ax, eligible_values, "Max-Min Stability selection")
+    fig.colorbar(image, ax=ax, label="Minimum mean ARI")
     save(fig, "04_configuration_selection_heatmap")
 
     fig, ax = plt.subplots(figsize=(3.5, 2.8))
@@ -252,7 +252,8 @@ def generate(metrics, selection, records, winner, sensitivity):
         sizes = sorted(map(len, records[(cid, algo)]["representative"]), reverse=True)
         marker, style = STYLES[algo]
         ax.plot(np.arange(1, len(sizes) + 1), sizes, marker=marker, linestyle=style, color=COLORS[algo], markersize=3, linewidth=1, label=algo)
-        info.append(f"{algo}: k={len(sizes)}, max={max(sizes)}, singletons={sizes.count(1)}")
+        row = selected.loc[algo]
+        info.append(f"{algo}: {len(sizes)} total, {int(row.ActiveCommunities)} active communities, {int(row.Isolates)} isolates")
     ax.set(yscale="log", xlabel="Community rank (sorted separately)", ylabel="Community size", title="Community sizes at shared selection")
     ax.legend()
     fig.text(.02, -.025, "\n".join(info), fontsize=6.5)
@@ -295,24 +296,6 @@ def generate(metrics, selection, records, winner, sensitivity):
         image = heat(ax, values, title, norm=norm, fmt=".2f")
     fig.colorbar(image, ax=axes[-1], label="Mean ARI", fraction=.08)
     save(fig, "08_stability_heatmaps")
-
-    sd = pd.DataFrame(sensitivity["rows"]).set_index("Algorithm").loc[["Greedy", "Louvain"]]
-    fig, axes = plt.subplots(2, 2, figsize=(7.16, 4.5))
-    algos = ["Greedy", "Louvain"]
-    axes[0, 0].bar(algos, sd.ARI, color=[COLORS[a] for a in algos])
-    axes[0, 0].set(title="Original vs. filtered partition", ylabel="ARI (all original nodes)", ylim=(min(0, sd.ARI.min() - .05), 1.05))
-    axes[0, 1].bar(algos, sd.DeltaModularity, color=[COLORS[a] for a in algos])
-    axes[0, 1].axhline(0, color="black", linewidth=.6)
-    axes[0, 1].set(title="Change in modularity", ylabel="Q filtered minus Q original")
-    for ax, before, after, title, ylabel in [(axes[1, 0], "CommunitiesBefore", "CommunitiesAfter", "Community count", "Number of communities"), (axes[1, 1], "CoverageBefore", "CoverageAfter", "Active-node coverage", f"Active nodes / {n_nodes}")]:
-        xx = np.arange(2)
-        ax.bar(xx - .18, sd[before], width=.36, color="#666666", label="Original")
-        ax.bar(xx + .18, sd[after], width=.36, color="#BDBDBD", hatch="//", edgecolor="black", linewidth=.4, label="Without >100-type invoices")
-        ax.set_xticks(xx, labels=algos)
-        ax.set(title=title, ylabel=ylabel)
-    handles, labels_legend = axes[1, 0].get_legend_handles_labels()
-    fig.legend(handles, labels_legend, loc="lower center", bbox_to_anchor=(.5, -.035), ncol=2, frameon=False, fontsize=6.5)
-    save(fig, "09_large_basket_sensitivity")
 
     g = make_graph(read(OUT / "logs/counts/full.pkl"), int(winner.Threshold), winner.Weight)
     strength = dict(g.degree(weight="weight"))
@@ -361,7 +344,7 @@ def generate(metrics, selection, records, winner, sensitivity):
 
     cs = community_summaries(g, records, cid)
     for algo in ["Greedy", "Louvain"]:
-        data = cs.loc[cs.Algorithm.eq(algo)].sort_values(["Size", "Community"], ascending=[False, True])
+        data = cs.loc[cs.Algorithm.eq(algo) & cs.ActiveNodes.gt(0)].sort_values(["Size", "Community"], ascending=[False, True])
         shown = data.head(10).copy()
         shown["Label"] = shown.Community.map(lambda i:f"C{i}")
         if len(data) > 10:
@@ -373,7 +356,8 @@ def generate(metrics, selection, records, winner, sensitivity):
         for ax, column, label in zip(axes, ["Size", "InternalEdgeWeight", "ExternalIncidentWeight"], ["Product types", "Internal edge-weight total", "External incident-weight total"]):
             ax.barh(shown.Label.iloc[::-1], shown[column].iloc[::-1], color=COLORS[algo])
             ax.set_xlabel(label)
-        fig.suptitle(f"{algo} community structure at shared selection")
+        row = selected.loc[algo]
+        fig.suptitle(f"{algo}: {int(row.ActiveCommunities)} active / {int(row.Communities)} total communities; {int(row.Isolates)} isolates", fontsize=9)
         save(fig, f"11_community_summary_{algo.lower()}")
 
     fig, axes = panels()

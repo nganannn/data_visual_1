@@ -1,68 +1,21 @@
 ﻿Algorithm,Community,Size,ActiveNodes,TopVerifiedTypes,InterpretationLabel,Note
-Louvain,1,183,183,DECORATIVE GARLAND | STATIONERY SET | PEN | TEALIGHT CANDLE | SHOULDER BAG,DECORATIVE GARLAND / STATIONERY SET / PEN,Descriptive label from central types; requires business review
-Louvain,2,170,170,TEALIGHT HOLDER | HANGING ORNAMENT | DECORATIVE SIGN | BUNTING | CAKE STAND,TEALIGHT HOLDER / HANGING ORNAMENT / DECORATIVE SIGN,Descriptive label from central types; requires business review
-Louvain,3,106,106,RIBBON | HOT WATER BOTTLE | PENCIL | GREETING CARD | WRAPPING PAPER,RIBBON / HOT WATER BOTTLE / PENCIL,Descriptive label from central types; requires business review
-Louvain,4,65,65,CARRY BAG | LUNCH BAG | CAKE CASES | NAPKIN | LUNCHBOX,CARRY BAG / LUNCH BAG / CAKE CASES,Descriptive label from central types; requires business review
-Louvain,5,1,0,LAMP BASE,LAMP BASE,Descriptive label from central types; requires business review
-Louvain,6,1,0,,Unverified or isolated types,Descriptive label from central types; requires business review
-Louvain,7,1,0,DECORATIVE CERAMIC BALL,DECORATIVE CERAMIC BALL,Descriptive label from central types; requires business review
-Louvain,8,1,0,,Unverified or isolated types,Descriptive label from central types; requires business review
-Louvain,9,1,0,TOOL SET,TOOL SET,Descriptive label from central types; requires business review
-Louvain,10,1,0,APERITIF GLASS,APERITIF GLASS,Descriptive label from central types; requires business review
-Louvain,11,1,0,STORAGE HANGER,STORAGE HANGER,Descriptive label from central types; requires business review
-Louvain,12,1,0,WALL CABINET,WALL CABINET,Descriptive label from central types; requires business review
-Louvain,13,1,0,GLASSES CASE,GLASSES CASE,Descriptive label from central types; requires business review
-Louvain,14,1,0,HIGHLIGHTER,HIGHLIGHTER,Descriptive label from central types; requires business review
-Louvain,15,1,0,,Unverified or isolated types,Descriptive label from central types; requires business review
-Louvain,16,1,0,CHOKER,CHOKER,Descriptive label from central types; requires business review
-Louvain,17,1,0,,Unverified or isolated types,Descriptive label from central types; requires business review
-Louvain,18,1,0,BUM BAG,BUM BAG,Descriptive label from central types; requires business review
-Louvain,19,1,0,CAKE CARRIER,CAKE CARRIER,Descriptive label from central types; requires business review
-Louvain,20,1,0,PARTITION PANEL,PARTITION PANEL,Descriptive label from central types; requires business review
-Louvain,21,1,0,,Unverified or isolated types,Descriptive label from central types; requires business review
-Louvain,22,1,0,,Unverified or isolated types,Descriptive label from central types; requires business review
-Louvain,23,1,0,PEN CASE AND PENS SET,PEN CASE AND PENS SET,Descriptive label from central types; requires business review
-Louvain,24,1,0,SCRAPBOOK,SCRAPBOOK,Descriptive label from central types; requires business review
-Louvain,25,1,0,GARDEN TOOL SET,GARDEN TOOL SET,Descriptive label from central types; requires business review
-Louvain,26,1,0,,Unverified or isolated types,Descriptive label from central types; requires business review
-Louvain,27,1,0,SUCTION CLIP,SUCTION CLIP,Descriptive label from central types; requires business review
-Louvain,28,1,0,JEWELLERY SET,JEWELLERY SET,Descriptive label from central types; requires business review
-Louvain,29,1,0,,Unverified or isolated types,Descriptive label from central types; requires business review
-Louvain,30,1,0,SOUVENIR CHARM,SOUVENIR CHARM,Descriptive label from central types; requires business review
-Louvain,31,1,0,PILL BOX,PILL BOX,Descriptive label from central types; requires business review
-Louvain,32,1,0,,Unverified or isolated types,Descriptive label from central types; requires business review
-Louvain,33,1,0,POTPOURRI SACHET,POTPOURRI SACHET,Descriptive label from central types; requires business review
-Louvain,34,1,0,CAKE COVER AND PLATE,CAKE COVER AND PLATE,Descriptive label from central types; requires business review
-Louvain,35,1,0,BEACH BAG,BEACH BAG,Descriptive label from central types; requires business review
-Louvain,36,1,0,PAPER BAG,PAPER BAG,Descriptive label from central types; requires business review
-Louvain,37,1,0,PILL BOX KEY RING,PILL BOX KEY RING,Descriptive label from central types; requires business review
-Louvain,38,1,0,CANDLE HOLDER BASE,CANDLE HOLDER BASE,Descriptive label from central types; requires business review
-Louvain,39,1,0,WALL HANGING,WALL HANGING,Descriptive label from central types; requires business review
-Louvain,40,1,0,HOLE PUNCH,HOLE PUNCH,Descriptive label from central types; requires business review
-Louvain,41,1,0,STUFFED STOCKING ORNAMENT,STUFFED STOCKING ORNAMENT,Descriptive label from central types; requires business review
-Louvain,42,1,0,SHOE ORGANISER,SHOE ORGANISER,Descriptive label from central types; requires business review
-Louvain,43,1,0,MEDICINE CABINET,MEDICINE CABINET,Descriptive label from central types; requires business review
-Louvain,44,1,0,CHALKBOARD ORGANISER,CHALKBOARD ORGANISER,Descriptive label from central types; requires business review
-Louvain,45,1,0,SCHOOL DESK AND CHAIR SET,SCHOOL DESK AND CHAIR SET,Descriptive label from central types; requires business review
-Louvain,46,1,0,TOY INFLATABLE,TOY INFLATABLE,Descriptive label from central types; requires business review
-Louvain,47,1,0,FRAGRANCE OIL,FRAGRANCE OIL,Descriptive label from central types; requires business review
-Louvain,48,1,0,INCENSE AND FLOWER SET,INCENSE AND FLOWER SET,Descriptive label from central types; requires business review
-Louvain,49,1,0,TABLE RUNNER,TABLE RUNNER,Descriptive label from central types; requires business review
-Louvain,50,1,0,TIARA,TIARA,Descriptive label from central types; requires business review
-Louvain,51,1,0,DECORATIVE CHAIN,DECORATIVE CHAIN,Descriptive label from central types; requires business review
-Louvain,52,1,0,DOG COLLAR,DOG COLLAR,Descriptive label from central types; requires business review
-Louvain,53,1,0,GLOW IN DARK TOY,GLOW IN DARK TOY,Descriptive label from central types; requires business review
-Louvain,54,1,0,GREETING CARD AND BADGE SET,GREETING CARD AND BADGE SET,Descriptive label from central types; requires business review
-Louvain,55,1,0,TINSEL,TINSEL,Descriptive label from central types; requires business review
-Louvain,56,1,0,NOVELTY ELECTRONIC METER,NOVELTY ELECTRONIC METER,Descriptive label from central types; requires business review
-Louvain,57,1,0,,Unverified or isolated types,Descriptive label from central types; requires business review
-Louvain,58,1,0,BEDSIDE CABINET,BEDSIDE CABINET,Descriptive label from central types; requires business review
-Louvain,59,1,0,UMBRELLA STAND,UMBRELLA STAND,Descriptive label from central types; requires business review
-Louvain,60,1,0,BIRD FEEDER,BIRD FEEDER,Descriptive label from central types; requires business review
-Louvain,61,1,0,BIRD TABLE,BIRD TABLE,Descriptive label from central types; requires business review
-Louvain,62,1,0,TAPE DISPENSER,TAPE DISPENSER,Descriptive label from central types; requires business review
-Louvain,63,1,0,TISSUE PAPER,TISSUE PAPER,Descriptive label from central types; requires business review
-Louvain,64,1,0,SIDEBOARD,SIDEBOARD,Descriptive label from central types; requires business review
-Louvain,65,1,0,STRESS BALL,STRESS BALL,Descriptive label from central types; requires business review
-Louvain,66,1,0,MILKSHAKE GLASS,MILKSHAKE GLASS,Descriptive label from central types; requires business review
-Louvain,67,1,0,KEY RING STAND,KEY RING STAND,Descriptive label from central types; requires business review
+Louvain,1,216,216,DECORATIVE GARLAND | STATIONERY SET | PEN | TEALIGHT CANDLE | SHOULDER BAG,DECORATIVE GARLAND / STATIONERY SET / PEN,Descriptive label from central types; requires business review
+Louvain,2,174,174,TEALIGHT HOLDER | HANGING ORNAMENT | DECORATIVE SIGN | BUNTING | DOORMAT,TEALIGHT HOLDER / HANGING ORNAMENT / DECORATIVE SIGN,Descriptive label from central types; requires business review
+Louvain,3,122,122,RIBBON | HOT WATER BOTTLE | PENCIL | GREETING CARD | WRAPPING PAPER,RIBBON / HOT WATER BOTTLE / PENCIL,Descriptive label from central types; requires business review
+Louvain,4,59,59,CARRY BAG | LUNCH BAG | CAKE CASES | NAPKIN | LUNCHBOX,CARRY BAG / LUNCH BAG / CAKE CASES,Descriptive label from central types; requires business review
+Louvain,5,1,0,LAMP BASE,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,6,1,0,TOOL SET,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,7,1,0,GLASSES CASE,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,8,1,0,CHOKER,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,9,1,0,PARTITION PANEL,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,10,1,0,,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,11,1,0,,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,12,1,0,JEWELLERY SET,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,13,1,0,CAKE COVER AND PLATE,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,14,1,0,STUFFED STOCKING ORNAMENT,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,15,1,0,FRAGRANCE OIL,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,16,1,0,DECORATIVE CHAIN,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,17,1,0,GREETING CARD AND BADGE SET,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,18,1,0,TINSEL,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,19,1,0,UMBRELLA STAND,Isolated product type,No retained co-purchase links; not a meaningful active product community
+Louvain,20,1,0,KEY RING STAND,Isolated product type,No retained co-purchase links; not a meaningful active product community

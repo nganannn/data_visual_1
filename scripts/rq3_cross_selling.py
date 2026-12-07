@@ -74,7 +74,7 @@ def write_summary(summary, winner, train, test, train_only, validation, cutoff, 
             f"Invoice date is the latest line timestamp (invoice completion). {multi_timestamp_invoices} invoices have multiple line timestamps. Equal timestamps stay in the same split; every training line predates the cutoff.",
             f"Evaluated {evaluated:,} multi-type test invoices. Excluded {len(test)-evaluated:,} single-type invoices because no other type can be recovered.", "",
             "## Model selection", "",
-            f"Notebook 03 defines {len(train_only):,} train, {len(validation):,} validation and {len(test):,} test invoices. Notebook 05 searched 15 graph configurations using train-only graphs and 20-seed medoid Louvain. Select the shared configuration by the unrounded minimum of the two algorithms' RoundRobin validation Recall@10. Tie-break by training coverage, minimum training Q, lower T, then weight order. RQ2 refits both algorithms on train + validation; RQ3 consumes only its Louvain partition. Candidate ranking remains Jaccard across graph weighting schemes. No test score enters selection.",
+            f"Notebook 03 defines {len(train_only):,} train, {len(validation):,} validation and {len(test):,} test invoices. Notebook 05 searched 15 graph configurations using train-only graphs and 20-seed medoid Louvain. Select the shared configuration by Max-Min Stability: the unrounded minimum of Greedy Data ARI, Louvain Data ARI and Louvain Seed ARI. Validation RoundRobin Recall@10 is supplementary only. Tie-break by training coverage, minimum training Q, lower T, then weight order. RQ2 refits both algorithms on train + validation; RQ3 consumes only its Louvain partition. Candidate ranking remains Jaccard across graph weighting schemes. No test score enters selection.",
             "", "## Interpretation", "",
             "Only Louvain communities from the RQ2 train+validation refit are interpreted here. The train-only comparison partition is not reused directly on test. Key types are ranked by within-community weighted strength, followed by total strength and frequency. Community labels are descriptive lists of central types, not validated business categories. Unresolved labels remain in graph computation but are excluded from recommendable candidates.", "",
             "Candidate links require refit-period CoCount >= T. Support, directional Confidence, Lift and Jaccard are recomputed using training invoices only. Top opportunities additionally require Lift > 1; this is an exploratory association filter, not a causal claim.", "",
@@ -85,7 +85,20 @@ def write_summary(summary, winner, train, test, train_only, validation, cutoff, 
             "## Limitations", "",
             "Notebook 05 owns train/validation search, locking and refitting. This notebook reads its exported model and only evaluates test; it neither selects a configuration nor fits communities. However, this historical test period was already inspected in the previous exploratory run; this corrected pipeline does not make it a newly unseen prospective test. The description-based manual taxonomy is treated as frozen external metadata, but its availability before the cutoff has not been independently established. Future-only types are excluded from fitted graphs and recommendation catalogs. A new independent period is required for confirmatory claims. One-anchor basket recovery measures co-purchase relevance, not sequential purchase prediction, customer response, revenue, profit or causal sales uplift. Large invoices can influence graph fitting. No significance claim follows from these descriptive means. Round-Robin need not outperform pure ranking; it can trade relevance for diversity. Do not interpret community membership as a guaranteed cross-selling opportunity.", "",
             "## Outputs", "", "Tables: outputs/rq3_cross_selling/tables. Figures: outputs/rq3 (PNG only). Reproduce: python scripts/rq3_cross_selling.py."]
-    (OUT/'RQ3_RESULTS_SUMMARY.md').write_text("\n".join(text),encoding="utf-8")
+    previous_path = ROOT / "outputs/rq2_temporal/history/recall_selection_T10/rq3_results/tables/temporal_evaluation.csv"
+    if previous_path.exists():
+        previous = pd.read_csv(previous_path)
+        columns = ["Recall", "HitRate", "NDCG", "CatalogCoverage"]
+        before = previous.loc[previous.K.eq(10)].set_index("Method")[columns]
+        after = summary.loc[summary.K.eq(10)].set_index("Method")[columns]
+        comparison = before.add_suffix("Before").join(after.add_suffix("After"))
+        for column in columns:
+            comparison[column + "Delta"] = after[column] - before[column]
+        text.extend(["", "## Change from the previous Recall-selected model", "",
+                     "Previous T10 and current stability-selected model use the same historical test invoices and recommendation definitions. This is exploratory, not an independent new test.",
+                     "", comparison.to_string(float_format=lambda value: f"{value:.8f}")])
+    content = "\n".join(line.rstrip() for line in "\n".join(text).splitlines()) + "\n"
+    (OUT/'RQ3_RESULTS_SUMMARY.md').write_text(content,encoding="utf-8")
 
 
 def main():
@@ -103,6 +116,11 @@ def main():
     assert model["split_sha256"]==split_manifest["split_sha256"] and model["source_sha256"]==split_manifest["source_sha256"]
     lock=json.loads((model_path.parent/"configuration_lock.json").read_text(encoding="utf-8"))
     assert model["lock"]==lock and lock["test_used_for_selection"] is False
+    assert lock["objective"] == PROTOCOL["selection"]
+    assert model["graph_sha256"] == utils.graph_hash(model["graph"])
+    assert model["graph"].graph["Config"] == lock["configuration"]
+    assert model["graph"].graph["Threshold"] == lock["threshold"]
+    assert model["graph"].graph["Weight"] == lock["weight"]
     splits=pd.read_csv(SPLIT,dtype={"InvoiceNo":str},parse_dates=["InvoiceDate","InvoiceStart"])
     assert set(model["fit_invoice_ids"])==set(splits.loc[splits.Split.ne("test"),"InvoiceNo"])
     assert set(model["fit_invoice_ids"]).isdisjoint(splits.loc[splits.Split.eq("test"),"InvoiceNo"])
@@ -120,6 +138,10 @@ def main():
     seeds=[r for r in model["seed_statistics"] if r["Algorithm"]==ALGORITHM]
     save_table("consumed_model_seed_results",seeds)
     node_rows,community_rows,member=interpret(graph,partition,ALGORITHM,freq,len(train),lookup)
+    for row in community_rows:
+        if row["ActiveNodes"] == 0:
+            row["InterpretationLabel"] = "Isolated product type"
+            row["Note"] = "No retained co-purchase links; not a meaningful active product community"
     nodes=save_table("product_roles",node_rows)
     communities=save_table("community_interpretation",community_rows)
     candidates=save_table("cross_selling_candidates",candidate_rows(graph,counts,ids,member,ALGORITHM,lookup))
@@ -149,12 +171,15 @@ def main():
                 "script_sha256":utils.sha(Path(__file__)),"networkx_version":nx.__version__,
                 "selection_train_invoices":len(train_only),"validation_invoices":len(validation),
                 "split_producer":split_manifest["producer"],"split_sha256":split_manifest["split_sha256"],
-                "uses_full_data_rq2_winner":False,"uses_temporal_rq2_model":True,"test_used_for_selection":False,"selection_score":float(lock["validation_score"]),
+                "uses_full_data_rq2_winner":False,"uses_temporal_rq2_model":True,"test_used_for_selection":False,"selection_score":float(lock["stability_score"]),"selection_objective":lock["objective"],
                 "rq3_algorithm":ALGORITHM,"algorithm_choice":"Louvain specified for RQ3; configuration inherited from RQ2; not selected using test",
                 "model_producer":model["producer"],"utility_sha256":utils.sha(ROOT/"scripts/community_pipeline.py"),"scoring_sha256":scoring_signature(),"model_sha256":utils.sha(model_path),
                 "configuration_lock_sha256":utils.sha(model_path.parent/"configuration_lock.json"),
                 "fits_in_notebook06":False,"tunes_in_notebook06":False,
                 "validation":"PASS"}
+    manifest["outputs"] = sorted(str(path.relative_to(ROOT)).replace("\\", "/") for path in
+                                 list(FIG.glob("*.png")) + list((OUT / "tables").glob("*.csv")) +
+                                 [OUT / "RQ3_RESULTS_SUMMARY.md"])
     utils.write_json(OUT/'protocol_and_validation.json',manifest)
     write_summary(summary, winner, train, test, train_only, validation, cutoff, multi_timestamp_invoices, evaluated)
 
