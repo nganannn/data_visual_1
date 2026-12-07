@@ -1,0 +1,41 @@
+/// Validated File 04 RQ1 baseline. Invoice population and type IDs originate in Files 02â€“03. Not related to the raw data-quality tables.
+table 'RQ1 Baskets'
+	lineageTag: efce294b-6863-4f0a-9b63-2f2c0dc45134
+
+	measure 'RQ1 Basket Invoices' = SUM('RQ1 Baskets'[NumberOfInvoices])
+		formatString: #,0
+		displayFolder: RQ1 / Page 3
+		lineageTag: caf071c6-057d-4ffa-b804-80d56216b43d
+
+	measure 'RQ1 Basket Share' = DIVIDE([RQ1 Basket Invoices],[RQ1 Invoices])
+		formatString: 0.00%
+		displayFolder: RQ1 / Page 3
+		lineageTag: 7e4f0a51-542e-40cb-8a3a-500690f1d4dd
+
+	column BasketSize
+		dataType: int64
+		lineageTag: 21b40522-1300-4e16-8c29-6b9771503fd4
+		summarizeBy: none
+		sourceColumn: BasketSize
+
+	column NumberOfInvoices
+		dataType: int64
+		lineageTag: a18c06f8-302f-44bf-b115-41119bbcbf4f
+		summarizeBy: none
+		sourceColumn: NumberOfInvoices
+
+	column ShareOfInvoices
+		dataType: double
+		lineageTag: 81a7a32d-7cc0-46ee-aee2-3b27cb13fb75
+		summarizeBy: none
+		sourceColumn: ShareOfInvoices
+
+	partition 'RQ1 Baskets' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_rq1/basket_distribution.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"BasketSize", Int64.Type}, {"NumberOfInvoices", Int64.Type}, {"ShareOfInvoices", type number}}, "en-US")
+				in Typed
+

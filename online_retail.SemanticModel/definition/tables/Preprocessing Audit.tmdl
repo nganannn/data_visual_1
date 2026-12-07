@@ -1,0 +1,48 @@
+/// Audit theo thứ tự code notebook 01; nguồn toàn dữ liệu, không chịu slicer của bảng giao dịch gốc.
+table 'Preprocessing Audit'
+	lineageTag: 9b7ae5ac-a58d-4328-81fd-9c011fa66f0c
+
+	column Step
+		dataType: int64
+		lineageTag: 58c1729a-ab5e-41f6-9dbc-23aa309cc767
+		sourceColumn: Step
+
+	column Issue
+		dataType: string
+		lineageTag: afc994a1-f13d-4956-85e1-c9264dbb36e9
+		sourceColumn: Issue
+
+	column Rule
+		dataType: string
+		lineageTag: 55525cc9-7109-4d8a-bb0a-7d74186a3961
+		sourceColumn: Rule
+
+	column RowsBefore
+		dataType: int64
+		lineageTag: 6d94837c-e65d-46d1-9974-6ce86a32a7b0
+		sourceColumn: RowsBefore
+
+	column RowsAffected
+		dataType: int64
+		lineageTag: 243a6021-5b70-4ed9-9525-ad8e01238e21
+		sourceColumn: RowsAffected
+
+	column RowsRemoved
+		dataType: int64
+		lineageTag: a93e0635-1509-4833-a86e-15766808252e
+		sourceColumn: RowsRemoved
+
+	column RowsAfter
+		dataType: int64
+		lineageTag: 758f858b-5f79-47dd-8b1c-4580c30cb359
+		sourceColumn: RowsAfter
+
+	column InvoicesAfter
+		dataType: int64
+		lineageTag: 53288131-bded-470e-b92f-53dcc72a017a
+		sourceColumn: InvoicesAfter
+
+	partition 'Preprocessing Audit' = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_diagnostics/preprocessing_audit.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), Typed = Table.TransformColumnTypes(Headers, {{"Step", Int64.Type},{"Issue",type text},{"Rule",type text},{"RowsBefore",Int64.Type},{"RowsAffected",Int64.Type},{"RowsRemoved",Int64.Type},{"RowsAfter",Int64.Type},{"InvoicesAfter",Int64.Type}}) in Typed
+

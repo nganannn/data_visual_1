@@ -1,0 +1,41 @@
+table 'DQ Stock Profile'
+	lineageTag: 355249e9-a67e-4883-869c-fb7366b0367e
+
+	measure 'DQ Stock Profile | Value' = SUM('DQ Stock Profile'[Value])
+		formatString: #,0
+		lineageTag: 3497ccd1-a155-4601-82e1-ee3b0ae63a33
+
+	column Category
+		dataType: string
+		lineageTag: 06a1ee6a-cd5b-4084-8274-ce7a845bc5ea
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: Sort
+
+	column Value
+		dataType: double
+		lineageTag: 2248b162-1496-4347-b4fc-e5d10990b772
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sort
+		dataType: double
+		isHidden
+		lineageTag: 54ec77c0-4381-4ea9-8618-d83a47dbc169
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DQ Stock Profile' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_diagnostics/DQ_Stock_Profile.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Category", type text}, {"Value", type number}, {"Sort", type number}}, "en-US")
+				in Typed

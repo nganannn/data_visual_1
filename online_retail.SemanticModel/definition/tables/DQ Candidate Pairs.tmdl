@@ -1,0 +1,81 @@
+table 'DQ Candidate Pairs'
+	lineageTag: 8838d5ce-da13-42c3-8556-e743ca77a0dd
+
+	measure 'DQ Candidate Pairs | Value' = SUM('DQ Candidate Pairs'[Value])
+		formatString: #,0
+		lineageTag: df556f89-b5a2-49c1-9245-eab797766555
+
+	measure 'DQ Candidate Pairs | Support' = SUM('DQ Candidate Pairs'[Support])
+		formatString: 0.00%
+		lineageTag: a29f0d00-227d-40ea-8e48-4ab836abad0e
+
+	measure 'DQ Candidate Pairs | Lift' = SUM('DQ Candidate Pairs'[Lift])
+		formatString: 0.00
+		lineageTag: d59767d7-de99-4294-a90e-aa609517d5ce
+
+	measure 'DQ Candidate Pairs | ConfidenceAB' = SUM('DQ Candidate Pairs'[ConfidenceAB])
+		formatString: 0.00%
+		lineageTag: 770cc751-b14e-4aac-a58f-4c17627fae1f
+
+	measure 'DQ Candidate Pairs | ConfidenceBA' = SUM('DQ Candidate Pairs'[ConfidenceBA])
+		formatString: 0.00%
+		lineageTag: c6bcab77-71de-4bad-a9dc-00d8677f7e24
+
+	column Category
+		dataType: string
+		lineageTag: 8bbdca0d-5443-462f-9ff2-df14eaff154d
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: Sort
+
+	column Value
+		dataType: double
+		lineageTag: dbbb82aa-be46-4d1b-a298-efd87ca562cf
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Support
+		dataType: double
+		lineageTag: d6b5c9c0-3ef9-4bb7-9cfc-94bf7e9b9cb1
+		summarizeBy: sum
+		sourceColumn: Support
+
+	column Lift
+		dataType: double
+		lineageTag: e80e4a56-632b-44ed-b363-cbf8b679be2c
+		summarizeBy: sum
+		sourceColumn: Lift
+
+	column ConfidenceAB
+		dataType: double
+		lineageTag: 6a457fcf-63a1-4ecc-b34e-82c53e31d1d9
+		summarizeBy: sum
+		sourceColumn: ConfidenceAB
+
+	column ConfidenceBA
+		dataType: double
+		lineageTag: 050368ee-abdd-4758-b74b-22c495e631eb
+		summarizeBy: sum
+		sourceColumn: ConfidenceBA
+
+	column Sort
+		dataType: double
+		isHidden
+		lineageTag: 4d477647-df21-4f8b-be78-c4e55398ef1e
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DQ Candidate Pairs' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_diagnostics/DQ_Candidate_Pairs.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Category", type text}, {"Value", type number}, {"Support", type number}, {"Lift", type number}, {"ConfidenceAB", type number}, {"ConfidenceBA", type number}, {"Sort", type number}}, "en-US")
+				in Typed

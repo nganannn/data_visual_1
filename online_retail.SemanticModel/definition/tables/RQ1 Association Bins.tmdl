@@ -1,0 +1,127 @@
+/// Display-only log-spaced bins; every pair appears in exactly one bin. Centres are bin centres, not individual pair metrics.
+table 'RQ1 Association Bins'
+	lineageTag: ae727701-a53d-4e3a-b19e-ef542be432d0
+
+	measure 'RQ1 Bin Support' = MAX('RQ1 Association Bins'[SupportCentre])
+		formatString: 0.000%
+		displayFolder: RQ1 / Page 3
+		lineageTag: e0c62685-6fd9-4eff-8b7f-28bff9be18ce
+
+	measure 'RQ1 Bin Lift' = MAX('RQ1 Association Bins'[LiftCentre])
+		formatString: 0.000
+		displayFolder: RQ1 / Page 3
+		lineageTag: b2bcde01-ef5f-4c08-8b38-fad9016dbf75
+
+	measure 'RQ1 Bin Pairs' = SUM('RQ1 Association Bins'[PairCount])
+		formatString: #,0
+		displayFolder: RQ1 / Page 3
+		lineageTag: 2ed70f77-c83c-4718-a23d-fd97c231640f
+
+	measure 'RQ1 Bin Min Support' = MAX('RQ1 Association Bins'[MinSupport])
+		formatString: 0.000%
+		displayFolder: RQ1 / Page 3
+		lineageTag: bead53c5-01bd-450d-88da-a755c6845a30
+
+	measure 'RQ1 Bin Max Support' = MAX('RQ1 Association Bins'[MaxSupport])
+		formatString: 0.000%
+		displayFolder: RQ1 / Page 3
+		lineageTag: fd1c5fe4-a410-4e73-bb49-17d0b344d3ec
+
+	measure 'RQ1 Bin Min Lift' = MAX('RQ1 Association Bins'[MinLift])
+		formatString: 0.000
+		displayFolder: RQ1 / Page 3
+		lineageTag: 55d000f7-f5b9-42d2-af1c-36355f45e7f8
+
+	measure 'RQ1 Bin Max Lift' = MAX('RQ1 Association Bins'[MaxLift])
+		formatString: 0.000
+		displayFolder: RQ1 / Page 3
+		lineageTag: 89108470-bc7f-46ea-b63b-fb31363d2a24
+
+	measure 'RQ1 Bin Log10 Support' = LOG10(MAX('RQ1 Association Bins'[SupportCentre]))
+		formatString: 0.0
+		displayFolder: RQ1 / Page 3
+		lineageTag: ed7838b3-744f-4576-b2ff-b4b31f5862ff
+
+	measure 'RQ1 Bin Log10 Lift' = LOG10(MAX('RQ1 Association Bins'[LiftCentre]))
+		formatString: 0.0
+		displayFolder: RQ1 / Page 3
+		lineageTag: fa23d7f3-d7f3-465b-b222-44aba1fceb0e
+
+	column SupportBin
+		dataType: int64
+		lineageTag: 88d6053c-bef1-4c3a-a87c-2a94d7bf1db5
+		summarizeBy: none
+		sourceColumn: SupportBin
+
+	column LiftBin
+		dataType: int64
+		lineageTag: 3d38488b-731c-4787-b96b-cb9ac9fd0e54
+		summarizeBy: none
+		sourceColumn: LiftBin
+
+	column PairCount
+		dataType: int64
+		lineageTag: 8c3c6d71-1147-4ecd-9660-3bd8dd297413
+		summarizeBy: none
+		sourceColumn: PairCount
+
+	column MinSupport
+		dataType: double
+		lineageTag: bcc96b16-3ac3-4ab6-98c3-03f20417b7fd
+		summarizeBy: none
+		sourceColumn: MinSupport
+
+	column MaxSupport
+		dataType: double
+		lineageTag: ab1bf23d-ad63-4f13-bdfc-db12a226ebaa
+		summarizeBy: none
+		sourceColumn: MaxSupport
+
+	column MinLift
+		dataType: double
+		lineageTag: 771823ac-b4ac-4988-92f6-be6387edbc90
+		summarizeBy: none
+		sourceColumn: MinLift
+
+	column MaxLift
+		dataType: double
+		lineageTag: 44bb5c6e-a0b7-4adb-b8f7-9cfb6deefcbb
+		summarizeBy: none
+		sourceColumn: MaxLift
+
+	column SupportCentre
+		dataType: double
+		lineageTag: 75c9d3b1-d711-4525-ba50-4bfae2f9a6ab
+		summarizeBy: none
+		sourceColumn: SupportCentre
+
+	column LiftCentre
+		dataType: double
+		lineageTag: f99122d5-bd95-46e1-92c3-0b978f421056
+		summarizeBy: none
+		sourceColumn: LiftCentre
+
+	column BinLabel
+		dataType: string
+		lineageTag: a5f33888-6d22-4ade-8ab8-048de056ca18
+		summarizeBy: none
+		sourceColumn: BinLabel
+
+	partition 'RQ1 Association Bins' = m
+		mode: import
+		source =
+				let
+				    Source = #"RQ1 Pairs",
+				    XBin = Table.AddColumn(Source, "SupportBin", each Number.RoundDown(Number.Log10([Support]) * 12), Int64.Type),
+				    YBin = Table.AddColumn(XBin, "LiftBin", each Number.RoundDown(Number.Log10([Lift]) * 12), Int64.Type),
+				    Grouped = Table.Group(YBin, {"SupportBin", "LiftBin"}, {
+				        {"PairCount", each Table.RowCount(_), Int64.Type},
+				        {"MinSupport", each List.Min([Support]), type number},
+				        {"MaxSupport", each List.Max([Support]), type number},
+				        {"MinLift", each List.Min([Lift]), type number},
+				        {"MaxLift", each List.Max([Lift]), type number}}),
+				    X = Table.AddColumn(Grouped, "SupportCentre", each Number.Power(10, ([SupportBin] + 0.5) / 12), type number),
+				    Y = Table.AddColumn(X, "LiftCentre", each Number.Power(10, ([LiftBin] + 0.5) / 12), type number),
+				    Final = Table.AddColumn(Y, "BinLabel", each Text.From([SupportBin]) & ":" & Text.From([LiftBin]), type text)
+				in Final
+

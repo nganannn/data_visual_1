@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "RQ1Notes",
+  "position": {
+    "x": 24,
+    "y": 2372,
+    "z": 16,
+    "height": 100,
+    "width": 1392,
+    "tabOrder": 16
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Interpretation: high CoCount means broad co-purchase coverage; high Lift can come from rare pairs. Confidence is directional and depends on the consequent's baseline popularity. Unresolved labels are not verified product types. Association metrics do not establish cross-selling effectiveness.\nHeatmap: diagonal 0 omits self-pairs. Scatter: bubble size counts pairs; axes are log10 of the bin centre, with exact ranges in tooltips. All 136,667 pairs contribute. Mỗi bong bóng là một khoảng Support–Lift chứa nhiều cặp, không phải một cặp riêng lẻ.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#62748B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

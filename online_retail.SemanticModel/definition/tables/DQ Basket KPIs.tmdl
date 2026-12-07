@@ -1,0 +1,47 @@
+table 'DQ Basket KPIs'
+	lineageTag: 2b00ae32-3f44-47cf-b986-53fafd3f4bf5
+
+	measure 'Basket Count' = CALCULATE(MAX('DQ Basket KPIs'[Value]), 'DQ Basket KPIs'[Category] = "Số giỏ hợp lệ")
+		formatString: #,0
+		lineageTag: a37c92b8-38c8-43c7-ab2c-d681289d6826
+
+	measure 'Mean Products' = CALCULATE(MAX('DQ Basket KPIs'[Value]), 'DQ Basket KPIs'[Category] = "SP phân biệt TB/giỏ")
+		formatString: 0.00
+		lineageTag: bdf1a2c0-735e-4f5d-b332-361b47368415
+
+	measure 'DQ Basket KPIs | Value' = SUM('DQ Basket KPIs'[Value])
+		formatString: 0.00
+		lineageTag: 8130e8ca-8e9a-466b-ae30-e0c50a8132ff
+
+	column Category
+		dataType: string
+		lineageTag: 10da7e3a-a82a-474b-a424-f1a808fe148b
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: Sort
+
+	column Value
+		dataType: double
+		lineageTag: 22b29152-a20d-4d9f-a205-9808807e73d2
+		summarizeBy: sum
+		sourceColumn: Value
+
+	column Sort
+		dataType: double
+		isHidden
+		lineageTag: ed397335-707d-4f00-b29e-b61589fdd53b
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DQ Basket KPIs' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_diagnostics/DQ_Basket_KPIs.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Category", type text}, {"Value", type number}, {"Sort", type number}}, "en-US")
+				in Typed

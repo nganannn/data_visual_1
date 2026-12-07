@@ -1,0 +1,356 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "RQ1PairMetrics",
+  "position": {
+    "x": 24,
+    "y": 1634,
+    "z": 14,
+    "height": 370,
+    "width": 1392,
+    "tabOrder": 14
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Pairs"
+                    }
+                  },
+                  "Property": "ProductGroup_A"
+                }
+              },
+              "queryRef": "RQ1 Pairs.ProductGroup_A",
+              "nativeQueryRef": "Product A",
+              "active": true,
+              "displayName": "Product A"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Pairs"
+                    }
+                  },
+                  "Property": "ProductGroup_B"
+                }
+              },
+              "queryRef": "RQ1 Pairs.ProductGroup_B",
+              "nativeQueryRef": "Product B",
+              "active": true,
+              "displayName": "Product B"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Pairs"
+                    }
+                  },
+                  "Property": "RQ1 CoCount"
+                }
+              },
+              "queryRef": "RQ1 Pairs.RQ1 CoCount",
+              "nativeQueryRef": "CoCount",
+              "active": true,
+              "displayName": "CoCount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Pairs"
+                    }
+                  },
+                  "Property": "RQ1 Support"
+                }
+              },
+              "queryRef": "RQ1 Pairs.RQ1 Support",
+              "nativeQueryRef": "Support",
+              "active": true,
+              "displayName": "Support"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Pairs"
+                    }
+                  },
+                  "Property": "RQ1 Confidence A to B"
+                }
+              },
+              "queryRef": "RQ1 Pairs.RQ1 Confidence A to B",
+              "nativeQueryRef": "Conf. A → B",
+              "active": true,
+              "displayName": "Conf. A → B"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Pairs"
+                    }
+                  },
+                  "Property": "RQ1 Confidence B to A"
+                }
+              },
+              "queryRef": "RQ1 Pairs.RQ1 Confidence B to A",
+              "nativeQueryRef": "Conf. B → A",
+              "active": true,
+              "displayName": "Conf. B → A"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Pairs"
+                    }
+                  },
+                  "Property": "RQ1 Lift"
+                }
+              },
+              "queryRef": "RQ1 Pairs.RQ1 Lift",
+              "nativeQueryRef": "Lift",
+              "active": true,
+              "displayName": "Lift"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Pairs"
+                    }
+                  },
+                  "Property": "RQ1 Jaccard"
+                }
+              },
+              "queryRef": "RQ1 Pairs.RQ1 Jaccard",
+              "nativeQueryRef": "Jaccard",
+              "active": true,
+              "displayName": "Jaccard"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Pairs"
+                    }
+                  },
+                  "Property": "TypeStatus"
+                }
+              },
+              "queryRef": "RQ1 Pairs.TypeStatus",
+              "nativeQueryRef": "Type verification",
+              "active": true,
+              "displayName": "Type verification"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "RQ1 Pairs"
+                  }
+                },
+                "Property": "RQ1 CoCount"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pair metrics | full baseline; A/B are the two displayed product columns'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152B49'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3EAF3'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

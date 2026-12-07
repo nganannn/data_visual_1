@@ -1,0 +1,26 @@
+/// Validated File 04 RQ1 baseline. Invoice population and type IDs originate in Files 02â€“03. Not related to the raw data-quality tables.
+table 'RQ1 Findings'
+	lineageTag: 8ce07c5f-2cc9-4e5f-b05f-724b5ae92603
+
+	column Finding
+		dataType: int64
+		lineageTag: 6fcc0685-c9c2-43e7-9695-3e850e061bdd
+		summarizeBy: none
+		sourceColumn: Finding
+
+	column Text
+		dataType: string
+		lineageTag: a838a357-6776-4207-866e-c01b8d2201c1
+		summarizeBy: none
+		sourceColumn: Text
+
+	partition 'RQ1 Findings' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_rq1/findings.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Finding", Int64.Type}, {"Text", type text}}, "en-US"),
+				    Final = Table.TransformColumns(Typed, {{"Text", each List.Accumulate({"**", " (Figure 1)", " (Figure 2)", " (Figures 3 and 4A)", " (Figure 4B)", " (Figure 4B and Section 4 comparison)"}, _, (state, token) => Text.Replace(state, token, "")), type text}})
+				in Final
+

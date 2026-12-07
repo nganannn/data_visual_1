@@ -1,0 +1,55 @@
+table 'F2 Findings'
+	lineageTag: edbb4d0e-1b71-4b63-a77c-b248640fe1e7
+
+	column 'Data Issue'
+		dataType: string
+		lineageTag: e21cadc4-09a5-42c4-86e4-d8a051658ed8
+		summarizeBy: none
+		sourceColumn: [Data Issue]
+
+	column 'Counting Unit'
+		dataType: string
+		lineageTag: 8d698248-b290-4916-85a8-2a45e99f80ce
+		summarizeBy: none
+		sourceColumn: [Counting Unit]
+
+	column 'Typical Example'
+		dataType: string
+		lineageTag: dc728348-3fd4-494e-9a98-1960a475c717
+		summarizeBy: none
+		sourceColumn: [Typical Example]
+
+	column 'Observed Evidence'
+		dataType: string
+		lineageTag: 96c6d177-4233-48b1-86d1-f68aca3816e4
+		summarizeBy: none
+		sourceColumn: [Observed Evidence]
+
+	column 'Potential Impact'
+		dataType: string
+		lineageTag: 52b27ee0-8cdd-46b1-8d99-addf5c32e5f8
+		summarizeBy: none
+		sourceColumn: [Potential Impact]
+
+	column 'Proposed Treatment'
+		dataType: string
+		lineageTag: a62bc70e-54fe-4b9e-ac4b-1776491a30f2
+		summarizeBy: none
+		sourceColumn: [Proposed Treatment]
+
+	column 'Treatment Rationale'
+		dataType: string
+		lineageTag: dd18c22a-8913-43b5-9674-193e65533b95
+		summarizeBy: none
+		sourceColumn: [Treatment Rationale]
+
+	column 'Further Verification'
+		dataType: string
+		lineageTag: 0028bcfe-52ac-4a44-b2f3-3de216c33b66
+		summarizeBy: none
+		sourceColumn: [Further Verification]
+
+	partition 'F2 Findings' = calculated
+		mode: import
+		source = DATATABLE("Data Issue",STRING,"Counting Unit",STRING,"Typical Example",STRING,"Observed Evidence",STRING,"Potential Impact",STRING,"Proposed Treatment",STRING,"Treatment Rationale",STRING,"Further Verification",STRING,{{"Missing CustomerID","Rows","536414 / 22139: CustomerID blank","3,710 invoices contain missing IDs; signed revenue 1,447,682.12","Customer-level attribution is incomplete; invoice-level baskets remain identifiable","Keep for InvoiceNo-level research; do not impute customer identity","Excluding anonymous rows would remove valid invoice-level evidence","Assess country, time and product coverage before any restriction"},{"Missing Description","Rows","536414 / 22139: blank Description, Quantity 56, UnitPrice 0","All 1,454 missing-description rows have zero UnitPrice","Name-based interpretation and product labels may be incomplete","Inspect StockCode mapping; propose a verified label or omit only from name-based analysis","StockCode can retain product identity when its description is missing","Verify corresponding codes and whether a stable description exists"},{"Cancelled Invoices","Distinct invoices","C581484 / 23843: Quantity -80,995","9,288 cancellation rows; cancellation rate uses invoices, not rows","Can reverse a purchase or represent an adjustment; affects successful-purchase frequency","Propose a separate successful-purchase view after verifying InvoiceNo and Quantity","C prefix and signed quantity provide evidence; cancellation does not prove a data error","Verify C-prefix convention and matching original invoices"},{"Cancellation rows","Rows","C537630 / AMAZONFEE: Quantity -1","All observed C-prefixed rows have negative quantity","Cancellation rows include merchandise reversals and accounting/service activity","Retain raw rows; classify cancellation/adjustment type before downstream selection","Invoice count and affected-row count answer different questions","Review merchandise versus fee/adjustment cancellations"},{"Negative Quantity","Rows","C581484 / 23843: -80,995 units","1,336 negative-quantity rows are not C-prefixed; their signed revenue is zero","Returns and adjustments can misrepresent positive purchase co-occurrence","Classify returns/adjustments; consider excluding only from a defined purchase-event view","Negative quantity is a transaction characteristic, not automatic evidence of error","Inspect non-C negatives and possible purchase/reversal links"},{"Zero Quantity","Rows","No observed zero-quantity record","Actual raw-model count is zero","No observed impact for this condition","No action supported by current evidence","A diagnostic condition can legitimately have no affected rows","Recheck if the source dataset changes"},{"Zero UnitPrice","Rows","536414 / 22139: UnitPrice 0","Includes all 1,454 rows with missing Description","Could represent free items or stock adjustments; affects revenue interpretation","Review transaction nature before defining valid sales; preserve raw rows","Zero price alone cannot distinguish a gift, adjustment or error","Inspect codes, quantities and descriptions"},{"Negative UnitPrice","Rows","A563186 / B: Quantity 1, UnitPrice -11,062.06","A563186 and A563187 are described as Adjust bad debt","Accounting entries can contaminate merchandise sales summaries","Classify accounting adjustments; consider separating from a valid-sales analytical view","The observed descriptions explain why these prices need semantic review","Confirm accounting meaning and treatment in the research target"},{"Exact Duplicates","Excess copies beyond the first","555524 / 22698: Quantity 1, Price 2.95; 20 identical copies","4,879 duplicate groups; 10,147 rows belong to those groups","Potential inflation of row counts, quantity and revenue","Only propose removal when source evidence supports redundant recording","Identical eight-column records do not establish accidental duplication without source line IDs","Verify source line identity or transaction logging process"},{"Repeated Invoice-StockCode","Rows in repeated invoice-product groups","C544580 / S: 16 rows, 15 distinct UnitPrice values","9,696 repeated groups; 10,686 excess lines within those groups","Multiple lines need not be identical records; line-level counts can overstate co-presence","Keep raw lines; later count each StockCode once per InvoiceNo for binary co-purchase presence","The example has different prices, demonstrating why this is not exact duplication","No raw-row deletion required; document the future presence-based definition"},{"Special StockCodes","Rows in an explicit review list","C537630 / AMAZONFEE: AMAZON FEE","Review list: POST, DOT, M, D, C2, B, BANK CHARGES, AMAZONFEE, CRUK, S","Fees, services and adjustments may not represent merchandise demand","Review and classify merchandise versus service/accounting codes","Alphanumeric StockCodes are valid identifiers and must not automatically be rejected","Confirm semantics code by code; review list is not an exhaustive invalid-code rule"},{"Outlier Candidates","Rows meeting explicit review thresholds","581483 / C581484: matching +80,995 and -80,995 units","abs Quantity >10,000 OR abs UnitPrice >1,000 OR abs line revenue >1,000","Extreme legitimate events and reversals can dominate totals","Investigate individual records and report sensitivity; do not automatically delete","Matching extreme sales/reversals show why context matters more than magnitude alone","Verify transaction context and distinguish genuine bulk orders from adjustments"},{"Large Baskets","Rows in invoices with >100 distinct StockCodes","573585: 1,108 StockCodes across 1,114 rows","629 of 25,900 raw invoices exceed 100 distinct StockCodes","Broad baskets may affect later network density and edge counts","Keep; never exclude solely because Basket Size >100","Basket size is not a data-error rule; study its effect rather than impose an arbitrary cutoff","Assess network sensitivity later; no network construction or exclusion performed now"}})
+

@@ -1,0 +1,787 @@
+table 'Online Retail'
+	lineageTag: 6bdd7605-f8d4-4930-9a79-1147aabdcb7d
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Rows' = COUNTROWS('Online Retail')
+		formatString: #,0
+		displayFolder: Data Quality\Overview
+		lineageTag: fae8ed59-33bd-4d60-98e2-c902bd6a048a
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Distinct Records' = COUNTROWS(DISTINCT('Online Retail'))
+		formatString: #,0
+		displayFolder: Data Quality\Overview
+		lineageTag: 60198589-e405-4fd4-bd2f-226ca9269919
+
+	/// Exact duplicates across all eight source columns; counts excess copies, not all rows in duplicate groups.
+	measure 'DQ Duplicate Excess Rows' = [DQ Rows] - [DQ Distinct Records]
+		formatString: #,0
+		displayFolder: Data Quality\Duplicates
+		lineageTag: 3766956c-32a6-43e3-bb3f-1e8a784b7a91
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Duplicate Excess %' = DIVIDE([DQ Duplicate Excess Rows], [DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Duplicates
+		lineageTag: 54c52d01-ef92-43fc-909f-ae2bf1b51213
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing InvoiceNo' = COALESCE(COUNTROWS(FILTER('Online Retail',ISBLANK('Online Retail'[InvoiceNo]) || LEN(TRIM('Online Retail'[InvoiceNo])) = 0)),0)
+		formatString: #,0
+		displayFolder: Data Quality\Missing Values
+		lineageTag: e24de541-a18f-46aa-bf0d-8a12801d1e11
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing InvoiceNo %' = DIVIDE([DQ Missing InvoiceNo],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Missing Values
+		lineageTag: faa329ec-77c8-4be7-8d11-646a90dfd293
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing StockCode' = COALESCE(COUNTROWS(FILTER('Online Retail',ISBLANK('Online Retail'[StockCode]) || LEN(TRIM('Online Retail'[StockCode])) = 0)),0)
+		formatString: #,0
+		displayFolder: Data Quality\Missing Values
+		lineageTag: 5f35e814-0827-49bc-856b-ddaab712d648
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing StockCode %' = DIVIDE([DQ Missing StockCode],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Missing Values
+		lineageTag: 8f02463c-28dc-4a46-acf6-70c317289f12
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing Description' = COALESCE(COUNTROWS(FILTER('Online Retail',ISBLANK('Online Retail'[Description]) || LEN(TRIM('Online Retail'[Description])) = 0)),0)
+		formatString: #,0
+		displayFolder: Data Quality\Missing Values
+		lineageTag: d78ebefd-e6e3-4bfc-8c6c-d9f44e28dffb
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing Description %' = DIVIDE([DQ Missing Description],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Missing Values
+		lineageTag: 097ae5d7-34df-409a-b908-24f6d725dd7c
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing Quantity' = COALESCE(COUNTROWS(FILTER('Online Retail',ISBLANK('Online Retail'[Quantity]))),0)
+		formatString: #,0
+		displayFolder: Data Quality\Missing Values
+		lineageTag: 8c4d69a5-843e-4924-bc80-6645ae3d770d
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing Quantity %' = DIVIDE([DQ Missing Quantity],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Missing Values
+		lineageTag: 29fa7a33-1c4e-49a8-8520-e800f429600f
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing InvoiceDate' = COALESCE(COUNTROWS(FILTER('Online Retail',ISBLANK('Online Retail'[InvoiceDate]))),0)
+		formatString: #,0
+		displayFolder: Data Quality\Missing Values
+		lineageTag: d2dbda9b-74f1-4e44-ac1b-46782df7e314
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing InvoiceDate %' = DIVIDE([DQ Missing InvoiceDate],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Missing Values
+		lineageTag: 32f8710f-08e8-436e-8633-b9be016af6a1
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing UnitPrice' = COALESCE(COUNTROWS(FILTER('Online Retail',ISBLANK('Online Retail'[UnitPrice]))),0)
+		formatString: #,0
+		displayFolder: Data Quality\Missing Values
+		lineageTag: 578c26ea-1395-4b4c-a6cb-70da08cdfffb
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing UnitPrice %' = DIVIDE([DQ Missing UnitPrice],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Missing Values
+		lineageTag: d2ac3225-6f09-420c-b0e7-2ad982125e31
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing CustomerID' = COALESCE(COUNTROWS(FILTER('Online Retail',ISBLANK('Online Retail'[CustomerID]))),0)
+		formatString: #,0
+		displayFolder: Data Quality\Missing Values
+		lineageTag: fba16e61-324d-4ad5-92f7-4185bdf74c9c
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing CustomerID %' = DIVIDE([DQ Missing CustomerID],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Missing Values
+		lineageTag: c38661b8-6b1d-46a2-b90f-62200dd313fc
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing Country' = COALESCE(COUNTROWS(FILTER('Online Retail',ISBLANK('Online Retail'[Country]) || LEN(TRIM('Online Retail'[Country])) = 0)),0)
+		formatString: #,0
+		displayFolder: Data Quality\Missing Values
+		lineageTag: a284f38c-f491-497f-9eba-1b7b5f0ef2fd
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Missing Country %' = DIVIDE([DQ Missing Country],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Missing Values
+		lineageTag: 9dd3442d-0d04-4089-a241-095df9ad4344
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Cancelled Rows' = COALESCE(COUNTROWS(FILTER('Online Retail',LEFT(UPPER('Online Retail'[InvoiceNo]),1)="C")),0)
+		formatString: #,0
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 67be804a-a979-421e-917c-70bef10be0e4
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Cancelled Rows %' = DIVIDE([DQ Cancelled Rows],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 087abcee-1654-4a26-b114-715d45a79deb
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Negative Quantity Rows' = COALESCE(COUNTROWS(FILTER('Online Retail','Online Retail'[Quantity]<0)),0)
+		formatString: #,0
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: dc0979c7-b999-42c9-b6c2-5d2795595e54
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Negative Quantity Rows %' = DIVIDE([DQ Negative Quantity Rows],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: eec43c49-620d-4da1-80c3-707ef91f4fd9
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Zero Quantity Rows' = COALESCE(COUNTROWS(FILTER('Online Retail',NOT ISBLANK('Online Retail'[Quantity]) && 'Online Retail'[Quantity]=0)),0)
+		formatString: #,0
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 19efd634-eb31-4b10-a368-d46fdc808850
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Zero Quantity Rows %' = DIVIDE([DQ Zero Quantity Rows],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 3f7bff27-5198-4bf9-a90e-248e48c62d91
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Negative Price Rows' = COALESCE(COUNTROWS(FILTER('Online Retail','Online Retail'[UnitPrice]<0)),0)
+		formatString: #,0
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 5d297119-d1d1-4984-8d80-d9cb0cebac66
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Negative Price Rows %' = DIVIDE([DQ Negative Price Rows],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 34ccc75f-532c-4e02-9cd7-9d8638698c52
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Zero Price Rows' = COALESCE(COUNTROWS(FILTER('Online Retail',NOT ISBLANK('Online Retail'[UnitPrice]) && 'Online Retail'[UnitPrice]=0)),0)
+		formatString: #,0
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 88da2854-7e07-4918-bcde-7f1fb02e3a5b
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Zero Price Rows %' = DIVIDE([DQ Zero Price Rows],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: d85eebcc-3522-47a9-b603-b9d683b0355c
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Negative Quantity Without C Rows' = COALESCE(COUNTROWS(FILTER('Online Retail','Online Retail'[Quantity]<0 && LEFT(UPPER('Online Retail'[InvoiceNo]),1)<>"C")),0)
+		formatString: #,0
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 693ea923-e8b6-4332-b41b-9a3dba4f1b9e
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Negative Quantity Without C Rows %' = DIVIDE([DQ Negative Quantity Without C Rows],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 6ae312a1-3915-4a0e-a161-fec45aa6b3fc
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Positive Sales Rows' = COALESCE(COUNTROWS(FILTER('Online Retail','Online Retail'[Quantity]>0 && 'Online Retail'[UnitPrice]>0)),0)
+		formatString: #,0
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: b990a181-f8d0-4b70-b7f1-61640a41d4d6
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Positive Sales Rows %' = DIVIDE([DQ Positive Sales Rows],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 850f91a9-7ad6-407b-bc68-08429dc04d2f
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Price Precision Rows' = COALESCE(COUNTROWS(FILTER('Online Retail',ABS('Online Retail'[UnitPrice]-ROUND('Online Retail'[UnitPrice],2))>0.0000001)),0)
+		formatString: #,0
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 9ea97435-e682-4bd0-a230-6bd7b61dc141
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Price Precision Rows %' = DIVIDE([DQ Price Precision Rows],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Transaction Flags
+		lineageTag: 63fb77da-e610-4d0d-94d8-adb9b0536b6e
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Unique Customers' = COUNTROWS(FILTER(VALUES('Online Retail'[CustomerID]),NOT ISBLANK('Online Retail'[CustomerID])))
+		formatString: #,0
+		displayFolder: Data Quality\Overview
+		lineageTag: 8d8e5bdf-4638-4892-881a-a12cc08dd6c4
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Unique Products' = COUNTROWS(FILTER(VALUES('Online Retail'[StockCode]),NOT ISBLANK('Online Retail'[StockCode])))
+		formatString: #,0
+		displayFolder: Data Quality\Overview
+		lineageTag: 7663b56d-88ec-451d-8da0-5c332b66d1b5
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Unique Invoices' = COUNTROWS(FILTER(VALUES('Online Retail'[InvoiceNo]),NOT ISBLANK('Online Retail'[InvoiceNo])))
+		formatString: #,0
+		displayFolder: Data Quality\Overview
+		lineageTag: 893f230b-72be-4f6f-bee2-824e732bf1fd
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Unique Countries' = COUNTROWS(FILTER(VALUES('Online Retail'[Country]),NOT ISBLANK('Online Retail'[Country])))
+		formatString: #,0
+		displayFolder: Data Quality\Overview
+		lineageTag: e3a20bfa-620b-48ed-bbe0-cbf46854e008
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ First Invoice' = MIN('Online Retail'[InvoiceDate])
+		formatString: yyyy-MM-dd HH:mm
+		displayFolder: Data Quality\Overview
+		lineageTag: 7f9088d9-1013-482f-9eff-b95686addd6d
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Last Invoice' = MAX('Online Retail'[InvoiceDate])
+		formatString: yyyy-MM-dd HH:mm
+		displayFolder: Data Quality\Overview
+		lineageTag: bba2c241-515a-426d-b907-2a2a35a37734
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Net Revenue' = SUMX('Online Retail','Online Retail'[Quantity]*'Online Retail'[UnitPrice])
+		formatString: #,0.00;(#,0.00)
+		displayFolder: Data Quality\Revenue
+		lineageTag: 8b668227-511f-4eb3-af7a-6003fbac4598
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Positive Revenue' = SUMX(FILTER('Online Retail','Online Retail'[Quantity]*'Online Retail'[UnitPrice]>0),'Online Retail'[Quantity]*'Online Retail'[UnitPrice])
+		formatString: #,0.00;(#,0.00)
+		displayFolder: Data Quality\Revenue
+		lineageTag: fa0a3ee0-ab74-433e-bf55-3b0c81551406
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Negative Revenue' = SUMX(FILTER('Online Retail','Online Retail'[Quantity]*'Online Retail'[UnitPrice]<0),'Online Retail'[Quantity]*'Online Retail'[UnitPrice])
+		formatString: #,0.00;(#,0.00)
+		displayFolder: Data Quality\Revenue
+		lineageTag: 347a53c8-238f-4cb1-837f-e9a722d83523
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Min Line Revenue' = MINX('Online Retail','Online Retail'[Quantity]*'Online Retail'[UnitPrice])
+		formatString: #,0.00;(#,0.00)
+		displayFolder: Data Quality\Revenue
+		lineageTag: 582f2c2f-a39d-4870-8c40-7be54b4a8ddc
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Max Line Revenue' = MAXX('Online Retail','Online Retail'[Quantity]*'Online Retail'[UnitPrice])
+		formatString: #,0.00;(#,0.00)
+		displayFolder: Data Quality\Revenue
+		lineageTag: 47b13ab4-0afe-45bb-ab0b-ef7f1bf6d548
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Median Positive Line Revenue' = MEDIANX(FILTER('Online Retail','Online Retail'[Quantity]*'Online Retail'[UnitPrice]>0),'Online Retail'[Quantity]*'Online Retail'[UnitPrice])
+		formatString: #,0.00;(#,0.00)
+		displayFolder: Data Quality\Revenue
+		lineageTag: 72008c99-59c6-4617-988b-d756f6f89a7f
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ P99 Positive Line Revenue' = PERCENTILEX.INC(FILTER('Online Retail','Online Retail'[Quantity]*'Online Retail'[UnitPrice]>0),'Online Retail'[Quantity]*'Online Retail'[UnitPrice],0.99)
+		formatString: #,0.00;(#,0.00)
+		displayFolder: Data Quality\Revenue
+		lineageTag: bed6ac91-51c0-46e8-beb2-6eccaef79e70
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Lines Above 1000' = COALESCE(COUNTROWS(FILTER('Online Retail','Online Retail'[Quantity]*'Online Retail'[UnitPrice]>1000)),0)
+		formatString: #,0
+		displayFolder: Data Quality\Revenue
+		lineageTag: 02975bb9-3b5d-48a7-8730-0db6c6cec5de
+
+	/// Data quality assessment; respects the current filter context. Original source rows are unchanged.
+	measure 'DQ Lines Above 1000 %' = DIVIDE([DQ Lines Above 1000],[DQ Rows])
+		formatString: 0.0000%
+		displayFolder: Data Quality\Revenue
+		lineageTag: 54582ea9-5fa6-4e5c-9c8c-6080db884a35
+
+	measure 'DQ Known Customer Rows' = [DQ Rows] - [DQ Missing CustomerID]
+		formatString: #,0
+		displayFolder: Data Quality\Visuals
+		lineageTag: 666d8c10-85eb-4561-8351-fe2bae0812c3
+
+	measure 'DQ Revenue Above 1000' = SUMX(FILTER('Online Retail', 'Online Retail'[Quantity] * 'Online Retail'[UnitPrice] > 1000), 'Online Retail'[Quantity] * 'Online Retail'[UnitPrice])
+		formatString: #,0.00
+		displayFolder: Data Quality\Visuals
+		lineageTag: 7979c865-21de-457a-b283-4980905de57b
+
+	measure 'DQ Revenue At Most 1000' = [DQ Positive Revenue] - [DQ Revenue Above 1000]
+		formatString: #,0.00
+		displayFolder: Data Quality\Visuals
+		lineageTag: d3ceac52-ae2b-4176-8c87-ce1ec7e3bd93
+
+	measure 'R12 Raw Quantity' = SUM('Online Retail'[Quantity])
+		formatString: #,0
+		displayFolder: Research Stages 1-2
+		lineageTag: 3a223931-7b9c-46a8-8919-02a43ec71880
+
+	measure 'R12 Date Range' = FORMAT(MIN('Online Retail'[InvoiceDate]),"dd MMM yyyy") & " - " & FORMAT(MAX('Online Retail'[InvoiceDate]),"dd MMM yyyy")
+		formatString: General
+		displayFolder: Research Stages 1-2
+		lineageTag: 162eca0e-38ed-48d9-aa84-a9088ab79a33
+
+	measure 'R12 Cancelled Invoices' = COALESCE(CALCULATE(DISTINCTCOUNT('Online Retail'[InvoiceNo]),FILTER('Online Retail',LEFT(UPPER('Online Retail'[InvoiceNo]),1)="C")),0)
+		formatString: #,0
+		displayFolder: Research Stages 1-2
+		lineageTag: bb9fb4fa-256b-47aa-b3bc-2807fee4ee57
+
+	measure 'R12 Cancelled Invoice Rate' = DIVIDE([R12 Cancelled Invoices],[DQ Unique Invoices])
+		formatString: 0.00%
+		displayFolder: Research Stages 1-2
+		lineageTag: ebe7a933-3273-42a1-9400-6c30764029d9
+
+	measure 'R12 Repeated Invoice Product Groups' = VAR G=SUMMARIZE('Online Retail','Online Retail'[InvoiceNo],'Online Retail'[StockCode],"N",COUNTROWS('Online Retail')) RETURN COALESCE(COUNTROWS(FILTER(G,[N]>1)),0)
+		formatString: #,0
+		displayFolder: Research Stages 1-2
+		lineageTag: 3e4deb99-e36a-4308-a695-6bf65a0d7e8d
+
+	measure 'R12 Repeated Invoice Product Rows' = VAR G=SUMMARIZE('Online Retail','Online Retail'[InvoiceNo],'Online Retail'[StockCode],"N",COUNTROWS('Online Retail')) RETURN COALESCE(SUMX(FILTER(G,[N]>1),[N]),0)
+		formatString: #,0
+		displayFolder: Research Stages 1-2
+		lineageTag: 73743095-8088-43ba-ad84-7eb8eec5c041
+
+	measure 'R12 Repeated Invoice Product Excess' = [DQ Rows]-COUNTROWS(SUMMARIZE('Online Retail','Online Retail'[InvoiceNo],'Online Retail'[StockCode]))
+		formatString: #,0
+		displayFolder: Research Stages 1-2
+		lineageTag: 4c633e3f-beb9-43d2-8f64-6faecd59ac7a
+
+	measure 'R12 Repeated Invoice Product Row Rate' = DIVIDE([R12 Repeated Invoice Product Rows],[DQ Rows])
+		formatString: 0.00%
+		displayFolder: Research Stages 1-2
+		lineageTag: 36ab4ca1-541c-47bf-a350-2345722a200c
+
+	measure 'R12 Special Code Rows' = COALESCE(COUNTROWS(FILTER('Online Retail','Online Retail'[StockCode] IN {"POST","DOT","M","D","C2","B","BANK CHARGES","AMAZONFEE","CRUK","S"})),0)
+		formatString: #,0
+		displayFolder: Research Stages 1-2
+		lineageTag: f9b517a1-96e5-4c9a-87d6-b3394eb16447
+
+	measure 'R12 Multi Description Products' = VAR G=ADDCOLUMNS(VALUES('Online Retail'[StockCode]),"N",[DQ Nonblank Description Variants]) RETURN COALESCE(COUNTROWS(FILTER(G,[N]>1)),0)
+		formatString: #,0
+		displayFolder: Research Stages 1-2
+		lineageTag: 17a084b9-dbe4-4673-8aff-dba407687ea2
+
+	measure 'R12 Outlier Candidates' = COALESCE(COUNTROWS(FILTER('Online Retail',ABS('Online Retail'[Quantity])>10000 || ABS('Online Retail'[UnitPrice])>1000 || ABS('Online Retail'[Quantity]*'Online Retail'[UnitPrice])>1000)),0)
+		formatString: #,0
+		displayFolder: Research Stages 1-2
+		lineageTag: ddfefdb0-0c65-492a-8be7-55c89b8252da
+
+	measure 'R12 Product Name' = CONCATENATEX(TOPN(1,FILTER(VALUES('Online Retail'[Description]),NOT ISBLANK('Online Retail'[Description])),[DQ Rows],DESC,'Online Retail'[Description],ASC),'Online Retail'[Description],"")
+		formatString: General
+		displayFolder: Research Stages 1-2
+		lineageTag: 6b32cd5b-0fc8-42e0-8fbb-6b0489c0c95a
+
+	measure 'R12 Top Country Revenue' = VAR K=TOPN(10,ALLSELECTED('Online Retail'[Country]),[DQ Net Revenue],DESC,'Online Retail'[Country],ASC) RETURN IF(CONTAINS(K,'Online Retail'[Country],SELECTEDVALUE('Online Retail'[Country])),[DQ Net Revenue],BLANK())
+		formatString: #,0.00
+		displayFolder: Research Stages 1-2
+		lineageTag: 164f19b7-bb00-4ad2-8364-d1b438535d15
+
+	measure 'R12 Top Product Revenue' = VAR K=TOPN(10,ALLSELECTED('Online Retail'[StockCode]),[DQ Net Revenue],DESC,'Online Retail'[StockCode],ASC) RETURN IF(CONTAINS(K,'Online Retail'[StockCode],SELECTEDVALUE('Online Retail'[StockCode])),[DQ Net Revenue],BLANK())
+		formatString: #,0.00
+		displayFolder: Research Stages 1-2
+		lineageTag: bc8c8e73-4a14-41a7-b59e-69aadb6b8081
+
+	measure 'R12 Top Product Quantity' = VAR K=TOPN(10,ALLSELECTED('Online Retail'[StockCode]),[R12 Raw Quantity],DESC,'Online Retail'[StockCode],ASC) RETURN IF(CONTAINS(K,'Online Retail'[StockCode],SELECTEDVALUE('Online Retail'[StockCode])),[R12 Raw Quantity],BLANK())
+		formatString: #,0
+		displayFolder: Research Stages 1-2
+		lineageTag: 5b6349bc-d80b-446a-8e45-c4a2d05fe422
+
+	measure 'R12 Missing Rows' = SWITCH(SELECTEDVALUE('R12 Missing Axis'[Column]),"InvoiceNo",[DQ Missing InvoiceNo],"StockCode",[DQ Missing StockCode],"Description",[DQ Missing Description],"Quantity",[DQ Missing Quantity],"InvoiceDate",[DQ Missing InvoiceDate],"UnitPrice",[DQ Missing UnitPrice],"CustomerID",[DQ Missing CustomerID],"Country",[DQ Missing Country],BLANK())
+		formatString: #,0
+		displayFolder: Research Stages 1-2
+		lineageTag: e6e953ff-84bf-4f7c-b6de-82203820b18c
+
+	measure 'R12 Missing Rate' = DIVIDE([R12 Missing Rows],[DQ Rows])
+		formatString: 0.00%
+		displayFolder: Research Stages 1-2
+		lineageTag: ecedcc9d-f8ba-4df3-b43f-97c3a99455bd
+
+	measure 'R12 Issue Records' = SWITCH(SELECTEDVALUE('R12 Quality Summary'[Data Issue]),"Missing CustomerID",[DQ Missing CustomerID],"Missing Description",[DQ Missing Description],"Cancellation rows",[DQ Cancelled Rows],"Negative quantity rows",[DQ Negative Quantity Rows],"Zero quantity rows",[DQ Zero Quantity Rows],"Zero UnitPrice rows",[DQ Zero Price Rows],"Negative UnitPrice rows",[DQ Negative Price Rows],"Exact duplicate excess",[DQ Duplicate Excess Rows],"Repeated invoice-product rows",[R12 Repeated Invoice Product Rows],"Special service/accounting codes",[R12 Special Code Rows],"Outlier candidates",[R12 Outlier Candidates],BLANK())
+		formatString: #,0
+		displayFolder: Research Stages 1-2
+		lineageTag: 8e9470f7-4948-400c-83dc-9fec2542a630
+
+	measure 'R12 Issue Percentage' = DIVIDE([R12 Issue Records],[DQ Rows])
+		formatString: 0.00%
+		displayFolder: Research Stages 1-2
+		lineageTag: bb46e42f-1704-4713-8940-862c94451e89
+
+	measure 'R12 Country Top10 Tooltip Rows' = IF(NOT ISBLANK([R12 Top Country Revenue]),[DQ Rows],BLANK())
+		displayFolder: Research Stages 1-2
+		lineageTag: a8779a58-2be2-4696-b989-6cfe2143ec25
+
+	measure 'R12 Country Top10 Tooltip Invoices' = IF(NOT ISBLANK([R12 Top Country Revenue]),[DQ Unique Invoices],BLANK())
+		displayFolder: Research Stages 1-2
+		lineageTag: 0dd1a675-51f8-4b82-8c5e-6ab7c7e2b1b5
+
+	measure 'R12 Quantity Top10 Tooltip Name' = IF(NOT ISBLANK([R12 Top Product Quantity]),[R12 Product Name],BLANK())
+		displayFolder: Research Stages 1-2
+		lineageTag: d08261ac-66ce-4048-a3f1-48cf871cd5ce
+
+	measure 'R12 Quantity Top10 Tooltip Rows' = IF(NOT ISBLANK([R12 Top Product Quantity]),[DQ Rows],BLANK())
+		displayFolder: Research Stages 1-2
+		lineageTag: 6ac848ff-50c8-4360-be45-4757143ff2ac
+
+	measure 'R12 Revenue Top10 Tooltip Name' = IF(NOT ISBLANK([R12 Top Product Revenue]),[R12 Product Name],BLANK())
+		displayFolder: Research Stages 1-2
+		lineageTag: 099edf9b-db90-4f73-ab1b-6f1ac4510d37
+
+	measure 'R12 Revenue Top10 Tooltip Rows' = IF(NOT ISBLANK([R12 Top Product Revenue]),[DQ Rows],BLANK())
+		displayFolder: Research Stages 1-2
+		lineageTag: 477a3840-600d-4140-9878-d76591e0dca0
+
+	measure 'F2 Global Rows' = CALCULATE([DQ Rows],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 6cdc5e01-df14-4883-b0b0-d5be75215c24
+
+	measure 'F2 Global Missing CustomerID' = CALCULATE([DQ Missing CustomerID],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 238db1fa-a492-40cd-bcc7-9d7f2880d48f
+
+	measure 'F2 Global Missing Description' = CALCULATE([DQ Missing Description],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 73943e9b-48fe-4f1a-b03f-68bef4a3db0d
+
+	measure 'F2 Global Cancelled Rows' = CALCULATE([DQ Cancelled Rows],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 24fc32c9-643f-4919-bab5-fe2d16b29327
+
+	measure 'F2 Global Negative Quantity Rows' = CALCULATE([DQ Negative Quantity Rows],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: b85fa5c4-c830-4e97-ae5c-38a823961d79
+
+	measure 'F2 Global Zero Quantity Rows' = CALCULATE([DQ Zero Quantity Rows],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 15b49181-db66-4499-875e-0fa95c3be3ab
+
+	measure 'F2 Global Zero Price Rows' = CALCULATE([DQ Zero Price Rows],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 6d987147-1432-40b9-9244-887e75522c99
+
+	measure 'F2 Global Negative Price Rows' = CALCULATE([DQ Negative Price Rows],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: e901f5e1-e2c5-4df8-9f56-28828a491b10
+
+	measure 'F2 Global Cancelled Invoices' = CALCULATE([R12 Cancelled Invoices],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 8bf1aea3-f8af-4395-8c34-adacb81229ea
+
+	measure 'F2 Global Repeated Invoice Product Groups' = CALCULATE([R12 Repeated Invoice Product Groups],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 661438ae-447a-4461-8377-2c35cbaae893
+
+	measure 'F2 Global Repeated Invoice Product Rows' = CALCULATE([R12 Repeated Invoice Product Rows],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 68f7ed95-c4c2-4220-9287-549dd7c2c327
+
+	measure 'F2 Global Special Code Rows' = CALCULATE([R12 Special Code Rows],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: b00dbf29-6490-419f-a325-b19d18c977ad
+
+	measure 'F2 Global Multi Description Products' = CALCULATE([R12 Multi Description Products],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: f6162289-e5d0-4976-8c21-dc1db96f2d74
+
+	measure 'F2 Global Outlier Candidates' = CALCULATE([R12 Outlier Candidates],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 03f579bf-6c6d-46ce-8e74-10a2cd880b3f
+
+	measure 'F2 Global Missing InvoiceNo' = CALCULATE([DQ Missing InvoiceNo],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 2c29d5e7-9006-4f93-b711-0594886782d3
+
+	measure 'F2 Global Missing StockCode' = CALCULATE([DQ Missing StockCode],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 9869729b-a8f6-420c-9380-2afc2806446e
+
+	measure 'F2 Global Missing Quantity' = CALCULATE([DQ Missing Quantity],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: e1b30367-09a1-4cfd-a14d-e5bcbd17b2c0
+
+	measure 'F2 Global Missing InvoiceDate' = CALCULATE([DQ Missing InvoiceDate],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 46de1a63-9fce-471d-87ce-7c1f1d5e267c
+
+	measure 'F2 Global Missing UnitPrice' = CALCULATE([DQ Missing UnitPrice],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 97ce5665-e679-42b2-a25b-6ae8677b0923
+
+	measure 'F2 Global Missing Country' = CALCULATE([DQ Missing Country],REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 2bc73f6f-4666-47c8-b0f5-c645b9cf1ad3
+
+	measure 'F2 Global Invoices' = CALCULATE(DISTINCTCOUNT('Online Retail'[InvoiceNo]),REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 83f6a59e-493e-4435-99a0-c2305e4d2c8e
+
+	measure 'F2 Cancellation Invoice Rate' = DIVIDE([F2 Global Cancelled Invoices],[F2 Global Invoices])
+		formatString: 0.00%
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: f56bd452-3fbb-4d21-8df6-c7ce48740cb6
+
+	measure 'F2 Exact Duplicate Excess' = [F2 Global Rows] - COUNTROWS(CALCULATETABLE(SUMMARIZE('Online Retail','Online Retail'[InvoiceNo],'Online Retail'[StockCode],'Online Retail'[Description],'Online Retail'[Quantity],'Online Retail'[InvoiceDate],'Online Retail'[UnitPrice],'Online Retail'[CustomerID],'Online Retail'[Country]),REMOVEFILTERS()))
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: fe4752b6-e4a8-497f-82c7-1954edcace3e
+
+	measure 'F2 Exact Duplicate Excess Rate' = DIVIDE([F2 Exact Duplicate Excess],[F2 Global Rows])
+		formatString: 0.00%
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: dcc5c5b8-378e-4a39-9295-928ab2f06b05
+
+	measure 'F2 Missing Rows' = VAR C=SELECTEDVALUE('R12 Missing Axis'[Column]) RETURN SWITCH(C,"InvoiceNo",[F2 Global Missing InvoiceNo],"StockCode",[F2 Global Missing StockCode],"Description",[F2 Global Missing Description],"Quantity",[F2 Global Missing Quantity],"InvoiceDate",[F2 Global Missing InvoiceDate],"UnitPrice",[F2 Global Missing UnitPrice],"CustomerID",[F2 Global Missing CustomerID],"Country",[F2 Global Missing Country],BLANK())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 291d9806-7361-47e3-a603-db91c71c5f3b
+
+	measure 'F2 Missing Rate' = DIVIDE([F2 Missing Rows],[F2 Global Rows])
+		formatString: 0.00%
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: d368170e-bd54-44bf-8b83-7ac77c48bfc2
+
+	measure 'F2 Large Raw Invoices' = VAR B=CALCULATETABLE(SUMMARIZE('Online Retail','Online Retail'[InvoiceNo],"P",DISTINCTCOUNT('Online Retail'[StockCode]),"N",COUNTROWS('Online Retail')),REMOVEFILTERS()) RETURN COUNTROWS(FILTER(B,[P]>100))
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: fa843d9e-cd85-4234-ba59-dd42c4ca27a1
+
+	measure 'F2 Rows In Large Raw Invoices' = VAR B=CALCULATETABLE(SUMMARIZE('Online Retail','Online Retail'[InvoiceNo],"P",DISTINCTCOUNT('Online Retail'[StockCode]),"N",COUNTROWS('Online Retail')),REMOVEFILTERS()) RETURN SUMX(FILTER(B,[P]>100),[N])
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: e9e189bb-6e67-4d90-a751-dc71231b7056
+
+	measure 'F2 Findings Records' = VAR I=SELECTEDVALUE('F2 Findings'[Data Issue]) RETURN SWITCH(I,"Missing CustomerID",[F2 Global Missing CustomerID],"Missing Description",[F2 Global Missing Description],"Cancelled Invoices",[F2 Global Cancelled Invoices],"Cancellation rows",[F2 Global Cancelled Rows],"Negative Quantity",[F2 Global Negative Quantity Rows],"Zero Quantity",[F2 Global Zero Quantity Rows],"Zero UnitPrice",[F2 Global Zero Price Rows],"Negative UnitPrice",[F2 Global Negative Price Rows],"Exact Duplicates",[F2 Exact Duplicate Excess],"Repeated Invoice-StockCode",[F2 Global Repeated Invoice Product Rows],"Special StockCodes",[F2 Global Special Code Rows],"Outlier Candidates",[F2 Global Outlier Candidates],"Large Baskets",[F2 Rows In Large Raw Invoices],BLANK())
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 563607b9-5159-46f5-b397-c001dbba996e
+
+	measure 'F2 Findings Denominator' = IF(SELECTEDVALUE('F2 Findings'[Data Issue])="Cancelled Invoices",[F2 Global Invoices],[F2 Global Rows])
+		formatString: #,0
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 19ea7ff5-f398-4816-a943-e78bf37d9023
+
+	measure 'F2 Findings Percentage' = DIVIDE([F2 Findings Records],[F2 Findings Denominator])
+		formatString: 0.00%
+		displayFolder: Research Findings - Full Raw Baseline
+		lineageTag: 02c212b6-92a8-4290-9b7e-2f26b8130efd
+
+	measure 'F2 Visual Row Share' = IF(SELECTEDVALUE('F2 Findings'[Data Issue])<>"Cancelled Invoices",[F2 Findings Percentage],BLANK())
+		formatString: 0.00%
+		displayFolder: Research Findings - Visual Summary
+		lineageTag: 39cd8c43-b767-4690-a887-65b2bc3f08b7
+
+	measure 'F2 Visual Sample Duplicate Excess' = SUM('R12 Duplicate Examples'[Copies])-COUNTROWS('R12 Duplicate Examples')
+		formatString: #,0
+		displayFolder: Research Findings - Visual Summary
+		lineageTag: fb91033f-8c35-4786-9cd9-7e3ee179e229
+
+	measure 'F2 Visual Top Duplicate Examples' = VAR K=TOPN(10,ALL('R12 Duplicate Examples'[F2 Invoice Product]),[F2 Visual Sample Duplicate Excess],DESC,'R12 Duplicate Examples'[F2 Invoice Product],ASC) RETURN IF(CONTAINS(K,'R12 Duplicate Examples'[F2 Invoice Product],SELECTEDVALUE('R12 Duplicate Examples'[F2 Invoice Product])),[F2 Visual Sample Duplicate Excess],BLANK())
+		formatString: #,0
+		displayFolder: Research Findings - Visual Summary
+		lineageTag: a0f78f12-6415-4798-8cf6-378970874a5c
+
+	measure 'F2 Visual Extreme Price' = VAR T=TOPN(1,'R12 Extreme Prices',ABS('R12 Extreme Prices'[UnitPrice]),DESC,'R12 Extreme Prices'[UnitPrice],ASC) RETURN MAXX(T,'R12 Extreme Prices'[UnitPrice])
+		formatString: #,0.00;(#,0.00)
+		displayFolder: Research Findings - Visual Summary
+		lineageTag: 5a7031d7-32e1-482b-8290-280439527dbc
+
+	measure 'F2 Visual Extreme Codes' = CONCATENATEX(VALUES('R12 Extreme Prices'[StockCode]),'R12 Extreme Prices'[StockCode],", ")
+		formatString: General
+		displayFolder: Research Findings - Visual Summary
+		lineageTag: d4a031e2-7e00-437f-b5fa-da9f7dcf8720
+
+	/// Chỉ đếm mô tả có nội dung; mô tả trống được báo riêng.
+	measure 'F2 Visual Description Variants' = VAR K=TOPN(10,ALL('Online Retail'[StockCode]),[DQ Nonblank Description Variants],DESC,'Online Retail'[StockCode],ASC) RETURN IF(CONTAINS(K,'Online Retail'[StockCode],SELECTEDVALUE('Online Retail'[StockCode])),[DQ Nonblank Description Variants],BLANK())
+		formatString: #,0
+		displayFolder: Research Findings - Visual Summary
+		lineageTag: 020261e2-3bb2-4fe7-b908-34e067b4c1d3
+
+	measure 'F2 Visual Description Examples' = IF(NOT ISBLANK([F2 Visual Description Variants]),CONCATENATEX(TOPN(3,FILTER(VALUES('Online Retail'[Description]),LEN(TRIM(COALESCE('Online Retail'[Description],"")))>0),'Online Retail'[Description],ASC),'Online Retail'[Description],"; "),BLANK())
+		formatString: General
+		displayFolder: Research Findings - Visual Summary
+		lineageTag: b7a0b183-ffc0-435c-8fe4-6b1cbf272296
+
+	/// Invoices with exactly one distinct StockCode after the notebook's purchase filters: non-cancelled, positive quantity and price, excluding the ten confirmed service/accounting codes. Gift vouchers remain pending review. Respects current report filters.
+	measure 'R12 Single Product Invoices' =
+			VAR ValidRows =
+			    FILTER(
+			        'Online Retail',
+			        LEFT(UPPER('Online Retail'[InvoiceNo]), 1) <> "C"
+			            && NOT ISBLANK('Online Retail'[InvoiceNo])
+			            && NOT ISBLANK('Online Retail'[StockCode])
+			            && 'Online Retail'[Quantity] > 0
+			            && 'Online Retail'[UnitPrice] > 0
+			            && NOT (UPPER('Online Retail'[StockCode]) IN
+			                {"POST", "DOT", "M", "D", "C2", "B", "BANK CHARGES", "AMAZONFEE", "CRUK", "S"})
+			    )
+			VAR InvoiceProducts =
+			    GROUPBY(
+			        SUMMARIZE(ValidRows, 'Online Retail'[InvoiceNo], 'Online Retail'[StockCode]),
+			        'Online Retail'[InvoiceNo],
+			        "ProductCount", COUNTX(CURRENTGROUP(), 1)
+			    )
+			RETURN COALESCE(COUNTROWS(FILTER(InvoiceProducts, [ProductCount] = 1)), 0)
+		formatString: #,0
+		displayFolder: Data Quality\Overview
+		lineageTag: ed401500-227a-4c98-b2a7-e648b21b24cc
+
+	/// Số hóa đơn trong khoảng SKU, trước mọi quy tắc làm sạch; có hóa đơn hủy và mã dịch vụ; tôn trọng slicer.
+	measure 'EDA Raw Basket Invoices' = VAR Lo=SELECTEDVALUE('EDA Basket Bins'[Min SKUs],1) VAR Hi=SELECTEDVALUE('EDA Basket Bins'[Max SKUs],1000000) VAR B=ADDCOLUMNS(FILTER(VALUES('Online Retail'[InvoiceNo]),NOT ISBLANK('Online Retail'[InvoiceNo])),"N",CALCULATE(DISTINCTCOUNTNOBLANK('Online Retail'[StockCode]))) RETURN COUNTROWS(FILTER(B,[N]>=Lo && [N]<=Hi))
+		formatString: #,0
+		lineageTag: 085f4b40-8e8b-4736-a5f6-483cf2198aa4
+
+	/// Số mô tả có nội dung khác nhau sau TRIM; không tính mô tả trống, chuẩn hóa khoảng trắng trước khi đếm.
+	measure 'DQ Nonblank Description Variants' = COUNTROWS(DISTINCT(SELECTCOLUMNS(FILTER(VALUES('Online Retail'[Description]),LEN(TRIM(COALESCE('Online Retail'[Description],"")))>0),"NormalizedDescription",TRIM('Online Retail'[Description]))))
+		formatString: #,0
+		lineageTag: f0a40df3-b095-4cd2-af7a-6717e702caac
+
+	measure 'DQ Blank Description Rows' = COALESCE(COUNTROWS(FILTER('Online Retail',LEN(TRIM(COALESCE('Online Retail'[Description],"")))=0)),0)
+		formatString: #,0
+		lineageTag: 8d673519-433a-4eaa-9529-cf4ce076502b
+
+	column InvoiceNo
+		dataType: string
+		lineageTag: 8f548da4-67b4-4582-9661-de7b2ecfad01
+		summarizeBy: none
+		sourceColumn: InvoiceNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockCode
+		dataType: string
+		lineageTag: 21614af5-241a-4d6d-bbe9-934bc9bd64bf
+		summarizeBy: none
+		sourceColumn: StockCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 35030fd7-f558-4e42-afd4-be02faa805e7
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 8aeb717f-ddb2-436a-aa9b-087b8818014f
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bc3aa02e-9a33-49a7-806c-dbb509d703d6
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		variation Variation
+			isDefault
+			relationship: e5aefb12-12bc-4347-82be-e18034db9d71
+			defaultHierarchy: LocalDateTable_0b7271ee-e540-41fe-8184-50fc127fffb9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 6d1bb277-a349-4725-8e92-cf2ad0f13bde
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 270c2a13-f153-47b1-ae3f-4aaf34c76941
+		summarizeBy: count
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: c5662b92-8a1c-4585-9598-980c8e1c9b0e
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Top four countries by raw row count verified through MCP; all remaining countries grouped as Other.
+	column 'EDA Market Group' = IF('Online Retail'[Country] IN {"United Kingdom", "Germany", "France", "EIRE"}, 'Online Retail'[Country], "Khác")
+		dataType: string
+		displayFolder: Data Quality\Visuals
+		lineageTag: 6302fb46-3d07-4ec0-926a-7e7517e10987
+		summarizeBy: none
+
+	column 'R12 Invoice Month' = FORMAT('Online Retail'[InvoiceDate],"yyyy-MM")
+		dataType: string
+		displayFolder: Research Stages 1-2
+		lineageTag: de679bcc-c8d2-4182-844d-2cb2da48cea4
+		summarizeBy: none
+
+	column 'R12 Quantity Band' = SWITCH(TRUE(),ISBLANK('Online Retail'[Quantity]),"00 Missing",'Online Retail'[Quantity]<-1000,"01 Below -1,000",'Online Retail'[Quantity]<0,"02 -1,000 to -1",'Online Retail'[Quantity]=0,"03 Zero",'Online Retail'[Quantity]=1,"04 One",'Online Retail'[Quantity]<=5,"05 2 to 5",'Online Retail'[Quantity]<=10,"06 6 to 10",'Online Retail'[Quantity]<=50,"07 11 to 50",'Online Retail'[Quantity]<=100,"08 51 to 100",'Online Retail'[Quantity]<=1000,"09 101 to 1,000","10 Above 1,000")
+		dataType: string
+		displayFolder: Research Stages 1-2
+		lineageTag: 53a7bc72-c661-4ac2-9c78-08a78cdde3fd
+		summarizeBy: none
+
+	column 'R12 UnitPrice Band' = SWITCH(TRUE(),ISBLANK('Online Retail'[UnitPrice]),"00 Missing",'Online Retail'[UnitPrice]<0,"01 Negative",'Online Retail'[UnitPrice]=0,"02 Zero",'Online Retail'[UnitPrice]<=1,"03 (0, 1]",'Online Retail'[UnitPrice]<=5,"04 (1, 5]",'Online Retail'[UnitPrice]<=10,"05 (5, 10]",'Online Retail'[UnitPrice]<=50,"06 (10, 50]",'Online Retail'[UnitPrice]<=100,"07 (50, 100]",'Online Retail'[UnitPrice]<=1000,"08 (100, 1,000]","09 Above 1,000")
+		dataType: string
+		displayFolder: Research Stages 1-2
+		lineageTag: 09599ca2-adc6-4f1e-8dd8-e90e67bb5991
+		summarizeBy: none
+
+	partition 'Online Retail' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(ProjectRoot & "/Online Retail.xlsx"), null, true),
+				    #"Online Retail_Sheet" = Source{[Item="Online Retail",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Online Retail_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"InvoiceNo", type any}, {"StockCode", type any}, {"Description", type text}, {"Quantity", Int64.Type}, {"InvoiceDate", type datetime}, {"UnitPrice", type number}, {"CustomerID", Int64.Type}, {"Country", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

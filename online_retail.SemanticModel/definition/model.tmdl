@@ -1,0 +1,60 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Online Retail", "DQ Basket Distribution", "DQ Basket KPIs", "DQ Cancellation Profile", "DQ Candidate Pairs", "DQ Duplicate Profile", "DQ Extreme Baskets", "DQ Missing Profile", "DQ Monthly Profile", "DQ Price Profile", "DQ Quantity Profile", "DQ Stock Profile", "RQ1 Summary", "RQ1 Baskets", "RQ1 Products", "RQ1 Pairs", "RQ1 Heatmap", "RQ1 Findings", "RQ1 Association Bins", "ProjectRoot"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table 'Online Retail'
+ref table DateTableTemplate_3a6ce789-7b30-4dd3-b079-a73b5c3c1ded
+ref table LocalDateTable_0b7271ee-e540-41fe-8184-50fc127fffb9
+ref table 'R12 Duplicate Examples'
+ref table 'R12 Extreme Prices'
+ref table 'R12 Stock Description Diagnostics'
+ref table 'R12 Missing Axis'
+ref table 'R12 Quality Summary'
+ref table 'F2 Findings'
+ref table 'RQ1 Summary'
+ref table 'RQ1 Baskets'
+ref table 'RQ1 Products'
+ref table 'RQ1 Pairs'
+ref table 'RQ1 Heatmap'
+ref table 'RQ1 Findings'
+ref table 'RQ1 Association Bins'
+ref table 'EDA Basket Bins'
+ref table 'Preprocessing Audit'
+
+ref cultureInfo en-US
+
+
+ref table 'RQ1 Large Baskets'
+
+ref table 'DQ Basket Distribution'
+
+ref table 'DQ Basket KPIs'
+
+ref table 'DQ Cancellation Profile'
+
+ref table 'DQ Candidate Pairs'
+
+ref table 'DQ Duplicate Profile'
+
+ref table 'DQ Extreme Baskets'
+
+ref table 'DQ Missing Profile'
+
+ref table 'DQ Monthly Profile'
+
+ref table 'DQ Price Profile'
+
+ref table 'DQ Quantity Profile'
+
+ref table 'DQ Stock Profile'

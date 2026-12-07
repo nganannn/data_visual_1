@@ -1,0 +1,41 @@
+table 'DQ Duplicate Profile'
+	lineageTag: 4fc8e18c-103b-4128-bd8b-9a472df7d7e9
+
+	measure 'DQ Duplicate Profile | Value' = SUM('DQ Duplicate Profile'[Value])
+		formatString: #,0
+		lineageTag: 211fd3c7-ac40-44e4-921e-fd8582e43928
+
+	column Category
+		dataType: string
+		lineageTag: 87b7ac7c-8ce1-44d4-b1a6-d1f50def02fc
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: Sort
+
+	column Value
+		dataType: double
+		lineageTag: 4304c87a-29fd-42c9-b470-f931bba04d01
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sort
+		dataType: double
+		isHidden
+		lineageTag: 1ac2c7d5-c579-4bae-935c-afd8acd93022
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DQ Duplicate Profile' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_diagnostics/DQ_Duplicate_Profile.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Category", type text}, {"Value", type number}, {"Sort", type number}}, "en-US")
+				in Typed

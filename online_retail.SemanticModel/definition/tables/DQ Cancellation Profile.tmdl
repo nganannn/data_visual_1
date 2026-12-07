@@ -1,0 +1,41 @@
+table 'DQ Cancellation Profile'
+	lineageTag: 7a6e6a0a-4895-4264-8467-bdfdd8e0d1a0
+
+	measure 'DQ Cancellation Profile | Value' = SUM('DQ Cancellation Profile'[Value])
+		formatString: #,0
+		lineageTag: f990b6df-cdb7-461a-bf8d-1dc586f78af6
+
+	column Category
+		dataType: string
+		lineageTag: ca628d31-2446-4b13-85ac-9545932240dd
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: Sort
+
+	column Value
+		dataType: double
+		lineageTag: e06136f7-f1ac-404c-9b97-6f3bd8f798c4
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sort
+		dataType: double
+		isHidden
+		lineageTag: 43de5c48-189c-4471-86ae-559ce1eb53cc
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DQ Cancellation Profile' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_diagnostics/DQ_Cancellation_Profile.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Category", type text}, {"Value", type number}, {"Sort", type number}}, "en-US")
+				in Typed

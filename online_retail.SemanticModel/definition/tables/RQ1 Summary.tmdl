@@ -1,0 +1,109 @@
+/// Validated File 04 RQ1 baseline. Invoice population and type IDs originate in Files 02â€“03. Not related to the raw data-quality tables.
+table 'RQ1 Summary'
+	lineageTag: a9d200fa-4d2a-4c2d-bc05-a1c6ea791368
+
+	measure 'RQ1 Invoices' = MAX('RQ1 Summary'[Invoices])
+		formatString: #,0
+		displayFolder: RQ1 / Page 3
+		lineageTag: b9c08152-b490-426c-9f25-7ad0c4d65a3d
+
+	measure 'RQ1 Product Types' = MAX('RQ1 Summary'[ProductTypes])
+		formatString: #,0
+		displayFolder: RQ1 / Page 3
+		lineageTag: d843c60a-0871-465e-babd-e1039e43cb2f
+
+	measure 'RQ1 Observed Pairs' = MAX('RQ1 Summary'[ObservedPairs])
+		formatString: #,0
+		displayFolder: RQ1 / Page 3
+		lineageTag: a324b521-491c-406b-8877-16c72c7c2376
+
+	measure 'RQ1 Mean Basket' = MAX('RQ1 Summary'[MeanBasketSize])
+		formatString: 0.00
+		displayFolder: RQ1 / Page 3
+		lineageTag: 17006fa2-d941-43a2-aabd-7ce8dc8e758b
+
+	measure 'RQ1 Median Basket' = MAX('RQ1 Summary'[MedianBasketSize])
+		formatString: 0
+		displayFolder: RQ1 / Page 3
+		lineageTag: 64c9d0be-6d9e-4758-b19f-57089dbd04df
+
+	measure 'RQ1 Unresolved Types' = MAX('RQ1 Summary'[UnresolvedTypes])
+		formatString: 0
+		displayFolder: RQ1 / Page 3
+		lineageTag: e01ff8fc-a31c-44c4-b1cd-5a5fd77a7a30
+
+	column Invoices
+		dataType: int64
+		lineageTag: 5ba19e45-0eca-4cb9-aac5-86f69405de01
+		summarizeBy: none
+		sourceColumn: Invoices
+
+	column ProductTypes
+		dataType: int64
+		lineageTag: e91fd29e-87f9-4c7d-8f65-15c300c8c5bf
+		summarizeBy: none
+		sourceColumn: ProductTypes
+
+	column ObservedPairs
+		dataType: int64
+		lineageTag: 41c2e398-3298-4f8b-8892-85f71d0f7eab
+		summarizeBy: none
+		sourceColumn: ObservedPairs
+
+	column MeanBasketSize
+		dataType: double
+		lineageTag: 6bd25143-4583-4dce-96ca-2b09bf8a771b
+		summarizeBy: none
+		sourceColumn: MeanBasketSize
+
+	column MedianBasketSize
+		dataType: double
+		lineageTag: b5168566-7f52-4741-9b3b-696541a26539
+		summarizeBy: none
+		sourceColumn: MedianBasketSize
+
+	column MaximumBasketSize
+		dataType: int64
+		lineageTag: b8fc8cdc-222b-4de0-982d-4ee7fa5a8559
+		summarizeBy: none
+		sourceColumn: MaximumBasketSize
+
+	column SingletonInvoices
+		dataType: int64
+		lineageTag: d241c929-cc00-45bb-806a-8572c6fbb9f1
+		summarizeBy: none
+		sourceColumn: SingletonInvoices
+
+	column InvoicesAbove100Types
+		dataType: int64
+		lineageTag: 77dc984e-c585-4905-a618-18a97dbb5d8b
+		summarizeBy: none
+		sourceColumn: InvoicesAbove100Types
+
+	column UnresolvedTypes
+		dataType: int64
+		lineageTag: e999e70f-6e22-4c49-852c-5b75d4502dab
+		summarizeBy: none
+		sourceColumn: UnresolvedTypes
+
+	column PairsWithUnresolvedTypes
+		dataType: int64
+		lineageTag: c21c720d-a45d-4f2a-9f35-f7961c94ee83
+		summarizeBy: none
+		sourceColumn: PairsWithUnresolvedTypes
+
+	column SourceSHA256
+		dataType: string
+		lineageTag: c8de08b9-be71-4899-bb09-70b0c2b811e8
+		summarizeBy: none
+		sourceColumn: SourceSHA256
+
+	partition 'RQ1 Summary' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_rq1/rq1_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Invoices", Int64.Type}, {"ProductTypes", Int64.Type}, {"ObservedPairs", Int64.Type}, {"MeanBasketSize", type number}, {"MedianBasketSize", type number}, {"MaximumBasketSize", Int64.Type}, {"SingletonInvoices", Int64.Type}, {"InvoicesAbove100Types", Int64.Type}, {"UnresolvedTypes", Int64.Type}, {"PairsWithUnresolvedTypes", Int64.Type}, {"SourceSHA256", type text}}, "en-US")
+				in Typed
+

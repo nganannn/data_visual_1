@@ -1,0 +1,13 @@
+table 'R12 Missing Axis'
+	lineageTag: 021bdf16-b6e3-4194-96cb-0e0f97c5a681
+
+	column Column
+		dataType: string
+		lineageTag: 1a54ba46-55cd-47ab-91cb-88e5a3e250ee
+		summarizeBy: none
+		sourceColumn: [Column]
+
+	partition 'R12 Missing Axis' = calculated
+		mode: import
+		source = DATATABLE("Column",STRING,{{"InvoiceNo"},{"StockCode"},{"Description"},{"Quantity"},{"InvoiceDate"},{"UnitPrice"},{"CustomerID"},{"Country"}})
+

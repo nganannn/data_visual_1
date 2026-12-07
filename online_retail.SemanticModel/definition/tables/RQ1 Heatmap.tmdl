@@ -1,0 +1,55 @@
+/// Validated File 04 RQ1 baseline. Invoice population and type IDs originate in Files 02â€“03. Not related to the raw data-quality tables.
+table 'RQ1 Heatmap'
+	lineageTag: 8f7ed684-f900-4978-b8da-e98798e53759
+
+	measure 'RQ1 Heatmap CoCount' = SUM('RQ1 Heatmap'[CoCount])
+		formatString: #,0
+		displayFolder: RQ1 / Page 3
+		lineageTag: 1fbf0b94-f0bc-4d80-95bf-bdb358d35cf4
+
+	measure 'RQ1 Heatmap Color' =
+			VAR C = [RQ1 Heatmap CoCount]
+			RETURN SWITCH(TRUE(), C = 0, "#F4F7FB", C < 500, "#E2EEF9", C < 1000, "#B3D3ED", C < 2000, "#69A7D3", "#2879B3")
+		formatString: General
+		displayFolder: RQ1 / Page 3
+		lineageTag: 720442d5-46da-493c-94fe-10f2cd96ef8b
+
+	column ProductGroupID_A
+		dataType: string
+		lineageTag: f7097617-b8f6-446f-bd3d-1ae2b756915d
+		summarizeBy: none
+		sourceColumn: ProductGroupID_A
+
+	column ProductGroupID_B
+		dataType: string
+		lineageTag: 2d3aaa94-c964-48a2-8785-45d9da5372f1
+		summarizeBy: none
+		sourceColumn: ProductGroupID_B
+
+	column CoCount
+		dataType: int64
+		lineageTag: f2133f15-e633-4aa0-999c-faf13d8f65c3
+		summarizeBy: none
+		sourceColumn: CoCount
+
+	column ProductGroup_A
+		dataType: string
+		lineageTag: b5f8de68-9f2b-4853-a926-387412e03ed9
+		summarizeBy: none
+		sourceColumn: ProductGroup_A
+
+	column ProductGroup_B
+		dataType: string
+		lineageTag: e6b4dce5-fdb1-467a-b1b5-baa43fff20f0
+		summarizeBy: none
+		sourceColumn: ProductGroup_B
+
+	partition 'RQ1 Heatmap' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_rq1/heatmap_top15.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ProductGroupID_A", type text}, {"ProductGroupID_B", type text}, {"CoCount", Int64.Type}, {"ProductGroup_A", type text}, {"ProductGroup_B", type text}}, "en-US")
+				in Typed
+

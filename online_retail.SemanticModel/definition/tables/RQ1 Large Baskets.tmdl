@@ -1,0 +1,41 @@
+table 'RQ1 Large Baskets'
+	lineageTag: 735f3cd3-fb45-4849-9011-468e2198f441
+
+	measure 'RQ1 Invoice Share by Basket' = SUM('RQ1 Large Baskets'[InvoiceShare])
+		formatString: 0.00%
+		displayFolder: RQ1 / Page 3
+		lineageTag: f39620ce-c343-4e67-9326-3e821ca219e2
+
+	measure 'RQ1 Pair Share by Basket' = SUM('RQ1 Large Baskets'[PairOccurrenceShare])
+		formatString: 0.00%
+		displayFolder: RQ1 / Page 3
+		lineageTag: e036c7b3-c6b4-4199-a0e6-d4f7cb0a414a
+
+	column BasketCategory
+		dataType: string
+		lineageTag: 81d010b6-ae9f-4080-84d0-e20b2bb4dd81
+		sourceColumn: BasketCategory
+
+	column Invoices
+		dataType: int64
+		lineageTag: ac046123-3b5c-4938-bafc-99249d0f7890
+		sourceColumn: Invoices
+
+	column PairOccurrences
+		dataType: int64
+		lineageTag: 8240277a-830d-4696-99ea-efa11a16588a
+		sourceColumn: PairOccurrences
+
+	column InvoiceShare
+		dataType: double
+		lineageTag: 8e67ba81-e6ad-4994-a34a-8e9ce15052a9
+		sourceColumn: InvoiceShare
+
+	column PairOccurrenceShare
+		dataType: double
+		lineageTag: 1b060116-0fa2-4feb-81e5-6ea22417d41d
+		sourceColumn: PairOccurrenceShare
+
+	partition 'RQ1 Large Baskets' = m
+		mode: import
+		source = let Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_rq1/large_basket_contribution.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]), Typed = Table.TransformColumnTypes(Headers, {{"BasketCategory", type text}, {"Invoices", Int64.Type}, {"PairOccurrences", Int64.Type}, {"InvoiceShare", type number}, {"PairOccurrenceShare", type number}}, "en-US") in Typed

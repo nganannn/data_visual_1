@@ -1,0 +1,49 @@
+# Python and notebooks
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.codex/
+
+# Original dataset and reproducible intermediate data
+/Online Retail.xlsx
+/data/processed/
+/data/powerbi_rq1/
+/data/powerbi_diagnostics/
+
+# Power BI: keep PBIP/PBIR/TMDL definitions, omit local caches and binaries
+**/.pbi/
+*.pbix
+*.pbit
+*.abf
+
+# Generated figures, tables, fitted models and experiment caches
+/outputs/
+
+# Superseded experiments
+/research_outputs/
+/scripts/rq2_benchmark.py
+/scripts/rq2_figures.py
+/data/mapping/extraction_validation.json
+/data/mapping/group_review.csv
+/data/mapping/group_review_evidence.json
+/data/mapping/stockcode_review.csv
+
+# Temporary and operating-system files
+*.log
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db
+Desktop.ini

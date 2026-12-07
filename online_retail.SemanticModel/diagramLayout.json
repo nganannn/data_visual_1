@@ -1,0 +1,341 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 3124,
+            "y": 14
+          },
+          "nodeIndex": "Online Retail",
+          "nodeLineageTag": "6bdd7605-f8d4-4930-9a79-1147aabdcb7d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 62
+          },
+          "nodeIndex": "DQ Basket Distribution",
+          "nodeLineageTag": "c5f9b5da-fa54-4363-825d-7320e4890105",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 38
+          },
+          "nodeIndex": "DQ Basket KPIs",
+          "nodeLineageTag": "2b00ae32-3f44-47cf-b986-53fafd3f4bf5",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 62
+          },
+          "nodeIndex": "DQ Cancellation Profile",
+          "nodeLineageTag": "7a6e6a0a-4895-4264-8467-bdfdd8e0d1a0",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 0
+          },
+          "nodeIndex": "DQ Candidate Pairs",
+          "nodeLineageTag": "8838d5ce-da13-42c3-8556-e743ca77a0dd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 62
+          },
+          "nodeIndex": "DQ Duplicate Profile",
+          "nodeLineageTag": "4fc8e18c-103b-4128-bd8b-9a472df7d7e9",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 0
+          },
+          "nodeIndex": "DQ Extreme Baskets",
+          "nodeLineageTag": "2b4116bc-550f-480d-bfff-c404063dc522",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 62
+          },
+          "nodeIndex": "DQ Missing Profile",
+          "nodeLineageTag": "33bf47d2-dc01-46a4-8661-f8c8ad4983ab",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 38
+          },
+          "nodeIndex": "DQ Monthly Profile",
+          "nodeLineageTag": "e6f3348b-2f49-4581-863d-d921759689fb",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 62
+          },
+          "nodeIndex": "DQ Price Profile",
+          "nodeLineageTag": "4edfa704-ad48-466a-bb9c-d02240f7f3fa",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 62
+          },
+          "nodeIndex": "DQ Quantity Profile",
+          "nodeLineageTag": "88788ca1-bafe-44f3-9a4d-54f86a92ef39",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 62
+          },
+          "nodeIndex": "DQ Stock Profile",
+          "nodeLineageTag": "355249e9-a67e-4883-869c-fb7366b0367e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3408,
+            "y": 14
+          },
+          "nodeIndex": "F2 Findings",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3692,
+            "y": 0
+          },
+          "nodeIndex": "R12 Duplicate Examples",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3976,
+            "y": 14
+          },
+          "nodeIndex": "R12 Extreme Prices",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4260,
+            "y": 50
+          },
+          "nodeIndex": "R12 Missing Axis",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4544,
+            "y": 74
+          },
+          "nodeIndex": "R12 Quality Summary",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4828,
+            "y": 62
+          },
+          "nodeIndex": "R12 Stock Description Diagnostics",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5112,
+            "y": 0
+          },
+          "nodeIndex": "RQ1 Association Bins",
+          "nodeLineageTag": "ae727701-a53d-4e3a-b19e-ef542be432d0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5396,
+            "y": 50
+          },
+          "nodeIndex": "RQ1 Baskets",
+          "nodeLineageTag": "efce294b-6863-4f0a-9b63-2f2c0dc45134",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5680,
+            "y": 86
+          },
+          "nodeIndex": "RQ1 Findings",
+          "nodeLineageTag": "8ce07c5f-2cc9-4e5f-b05f-724b5ae92603",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5964,
+            "y": 26
+          },
+          "nodeIndex": "RQ1 Heatmap",
+          "nodeLineageTag": "8f7ed684-f900-4978-b8da-e98798e53759",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6248,
+            "y": 0
+          },
+          "nodeIndex": "RQ1 Pairs",
+          "nodeLineageTag": "04e441c1-8c75-4740-912f-25b3a210efa5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6532,
+            "y": 0
+          },
+          "nodeIndex": "RQ1 Products",
+          "nodeLineageTag": "e137ec5e-9f09-4563-a1a6-6d3c3f6d1173",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6816,
+            "y": 0
+          },
+          "nodeIndex": "RQ1 Summary",
+          "nodeLineageTag": "a9d200fa-4d2a-4c2d-bc05-a1c6ea791368",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

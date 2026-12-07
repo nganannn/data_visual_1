@@ -1,0 +1,66 @@
+table 'R12 Duplicate Examples'
+	lineageTag: ed62e69a-57ac-42f4-bb42-67bbd4318283
+
+	column Copies
+		dataType: int64
+		lineageTag: 9523383b-cdc1-44b9-905c-d2463f3879f6
+		summarizeBy: none
+		sourceColumn: [Copies]
+
+	column 'F2 Invoice Product' = 'R12 Duplicate Examples'[InvoiceNo] & " / " & 'R12 Duplicate Examples'[StockCode]
+		dataType: string
+		lineageTag: 38cffea5-0e89-4c94-aa29-0db1a95cc871
+		summarizeBy: none
+
+	column InvoiceNo
+		lineageTag: ba364bf1-d62e-49c5-9b56-0194fe658e25
+		isNameInferred
+		sourceColumn: Online Retail[InvoiceNo]
+		columnOrigin: 'Online Retail'.InvoiceNo
+
+	column StockCode
+		lineageTag: ba6c70c5-987a-4ab7-b14c-38a1cfbf46e3
+		isNameInferred
+		sourceColumn: Online Retail[StockCode]
+		columnOrigin: 'Online Retail'.StockCode
+
+	column Description
+		lineageTag: aa2da130-401e-46c6-95a5-f7677d5d3e50
+		isNameInferred
+		sourceColumn: Online Retail[Description]
+		columnOrigin: 'Online Retail'.Description
+
+	column Quantity
+		lineageTag: 47810f1e-f14f-43b3-8654-daf98b75cff2
+		isNameInferred
+		sourceColumn: Online Retail[Quantity]
+		columnOrigin: 'Online Retail'.Quantity
+
+	column InvoiceDate
+		lineageTag: 8beeefb1-2d6f-4712-bc8b-053391084291
+		isNameInferred
+		sourceColumn: Online Retail[InvoiceDate]
+		columnOrigin: 'Online Retail'.InvoiceDate
+
+	column UnitPrice
+		lineageTag: 24db031d-65a0-4a66-bb46-cfb4347d19aa
+		isNameInferred
+		sourceColumn: Online Retail[UnitPrice]
+		columnOrigin: 'Online Retail'.UnitPrice
+
+	column CustomerID
+		lineageTag: 473d056c-4f51-421b-b2fd-99f1d1730162
+		isNameInferred
+		sourceColumn: Online Retail[CustomerID]
+		columnOrigin: 'Online Retail'.CustomerID
+
+	column Country
+		lineageTag: 94ed924a-adf3-4092-b650-409a2ac31556
+		isNameInferred
+		sourceColumn: Online Retail[Country]
+		columnOrigin: 'Online Retail'.Country
+
+	partition 'R12 Duplicate Examples' = calculated
+		mode: import
+		source = VAR G=SUMMARIZE('Online Retail','Online Retail'[InvoiceNo],'Online Retail'[StockCode],'Online Retail'[Description],'Online Retail'[Quantity],'Online Retail'[InvoiceDate],'Online Retail'[UnitPrice],'Online Retail'[CustomerID],'Online Retail'[Country],"Copies",COUNTROWS('Online Retail')) RETURN TOPN(25,FILTER(G,[Copies]>1),[Copies],DESC,'Online Retail'[InvoiceNo],ASC,'Online Retail'[StockCode],ASC,'Online Retail'[Description],ASC,'Online Retail'[Quantity],ASC,'Online Retail'[InvoiceDate],ASC,'Online Retail'[UnitPrice],ASC,'Online Retail'[CustomerID],ASC,'Online Retail'[Country],ASC)
+

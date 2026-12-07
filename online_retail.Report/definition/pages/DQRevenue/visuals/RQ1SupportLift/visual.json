@@ -1,0 +1,353 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "RQ1SupportLift",
+  "position": {
+    "x": 732,
+    "y": 626,
+    "z": 12,
+    "height": 430,
+    "width": 684,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Association Bins"
+                    }
+                  },
+                  "Property": "BinLabel"
+                }
+              },
+              "queryRef": "RQ1 Association Bins.BinLabel",
+              "nativeQueryRef": "BinLabel",
+              "active": true,
+              "displayName": "BinLabel"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Association Bins"
+                    }
+                  },
+                  "Property": "RQ1 Bin Pairs"
+                }
+              },
+              "queryRef": "RQ1 Association Bins.RQ1 Bin Pairs",
+              "nativeQueryRef": "Pairs in bin",
+              "displayName": "Pairs in bin"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Association Bins"
+                    }
+                  },
+                  "Property": "RQ1 Bin Min Support"
+                }
+              },
+              "queryRef": "RQ1 Association Bins.RQ1 Bin Min Support",
+              "nativeQueryRef": "RQ1 Bin Min Support",
+              "displayName": "RQ1 Bin Min Support"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Association Bins"
+                    }
+                  },
+                  "Property": "RQ1 Bin Max Support"
+                }
+              },
+              "queryRef": "RQ1 Association Bins.RQ1 Bin Max Support",
+              "nativeQueryRef": "RQ1 Bin Max Support",
+              "displayName": "RQ1 Bin Max Support"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Association Bins"
+                    }
+                  },
+                  "Property": "RQ1 Bin Min Lift"
+                }
+              },
+              "queryRef": "RQ1 Association Bins.RQ1 Bin Min Lift",
+              "nativeQueryRef": "RQ1 Bin Min Lift",
+              "displayName": "RQ1 Bin Min Lift"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Association Bins"
+                    }
+                  },
+                  "Property": "RQ1 Bin Max Lift"
+                }
+              },
+              "queryRef": "RQ1 Association Bins.RQ1 Bin Max Lift",
+              "nativeQueryRef": "RQ1 Bin Max Lift",
+              "displayName": "RQ1 Bin Max Lift"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Association Bins"
+                    }
+                  },
+                  "Property": "RQ1 Bin Log10 Support"
+                }
+              },
+              "queryRef": "RQ1 Association Bins.RQ1 Bin Log10 Support",
+              "nativeQueryRef": "log10(Support)",
+              "active": true,
+              "displayName": "log10(Support)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RQ1 Association Bins"
+                    }
+                  },
+                  "Property": "RQ1 Bin Log10 Lift"
+                }
+              },
+              "queryRef": "RQ1 Association Bins.RQ1 Bin Log10 Lift",
+              "nativeQueryRef": "log10(Lift)",
+              "displayName": "log10(Lift)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "fillPoint": [
+        {
+          "properties": {}
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6654A3'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Support vs Lift | log10 axes; all pairs'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152B49'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3EAF3'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

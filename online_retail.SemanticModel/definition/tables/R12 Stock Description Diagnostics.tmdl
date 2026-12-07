@@ -1,0 +1,31 @@
+table 'R12 Stock Description Diagnostics'
+	lineageTag: e8757bdf-22a4-4fd1-be40-256b22b939f6
+
+	column 'Affected Rows'
+		dataType: int64
+		lineageTag: 4c97a238-14fd-4291-b670-01443bb22f37
+		summarizeBy: none
+		sourceColumn: [Affected Rows]
+
+	column 'Description Variants'
+		dataType: int64
+		lineageTag: 5d4006fd-f6f2-4218-9008-63a0d6ba447b
+		summarizeBy: none
+		sourceColumn: [Description Variants]
+
+	column StockCode
+		lineageTag: 5d8efa98-a089-4040-afe4-14d65298551f
+		isNameInferred
+		sourceColumn: Online Retail[StockCode]
+		columnOrigin: 'Online Retail'.StockCode
+
+	column Description
+		lineageTag: 30fc329b-bd8b-451c-b7b4-16525bbee80c
+		isNameInferred
+		sourceColumn: Online Retail[Description]
+		columnOrigin: 'Online Retail'.Description
+
+	partition 'R12 Stock Description Diagnostics' = calculated
+		mode: import
+		source = VAR S=ADDCOLUMNS(SUMMARIZE('Online Retail','Online Retail'[StockCode],'Online Retail'[Description]),"Affected Rows",CALCULATE(COUNTROWS('Online Retail')),"Description Variants",CALCULATE(COUNTROWS(DISTINCT(SELECTCOLUMNS(FILTER(VALUES('Online Retail'[Description]),LEN(TRIM(COALESCE('Online Retail'[Description],"")))>0),"NormalizedDescription",TRIM('Online Retail'[Description])))),ALLEXCEPT('Online Retail','Online Retail'[StockCode]))) RETURN FILTER(S,LEN(TRIM(COALESCE('Online Retail'[Description],"")))=0 || [Description Variants]>1 || 'Online Retail'[StockCode] IN {"POST","DOT","M","D","C2","B","BANK CHARGES","AMAZONFEE","CRUK","S"})
+

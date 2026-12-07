@@ -1,0 +1,360 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "Summary",
+  "position": {
+    "x": 24,
+    "y": 2908,
+    "z": 40,
+    "width": 1392,
+    "height": 460,
+    "tabOrder": 40
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F2 Findings"
+                    }
+                  },
+                  "Property": "Data Issue"
+                }
+              },
+              "queryRef": "F2 Findings.Data Issue",
+              "nativeQueryRef": "Data Issue",
+              "displayName": "Data Issue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Online Retail"
+                    }
+                  },
+                  "Property": "F2 Findings Records"
+                }
+              },
+              "queryRef": "Online Retail.F2 Findings Records",
+              "nativeQueryRef": "Affected Records",
+              "displayName": "Affected Records"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Online Retail"
+                    }
+                  },
+                  "Property": "F2 Findings Percentage"
+                }
+              },
+              "queryRef": "Online Retail.F2 Findings Percentage",
+              "nativeQueryRef": "Percentage",
+              "displayName": "Percentage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F2 Findings"
+                    }
+                  },
+                  "Property": "Counting Unit"
+                }
+              },
+              "queryRef": "F2 Findings.Counting Unit",
+              "nativeQueryRef": "Counting Unit",
+              "displayName": "Counting Unit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Online Retail"
+                    }
+                  },
+                  "Property": "F2 Findings Denominator"
+                }
+              },
+              "queryRef": "Online Retail.F2 Findings Denominator",
+              "nativeQueryRef": "Denominator",
+              "displayName": "Denominator"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F2 Findings"
+                    }
+                  },
+                  "Property": "Typical Example"
+                }
+              },
+              "queryRef": "F2 Findings.Typical Example",
+              "nativeQueryRef": "Typical Example",
+              "displayName": "Typical Example"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F2 Findings"
+                    }
+                  },
+                  "Property": "Observed Evidence"
+                }
+              },
+              "queryRef": "F2 Findings.Observed Evidence",
+              "nativeQueryRef": "Observed Evidence",
+              "displayName": "Observed Evidence"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F2 Findings"
+                    }
+                  },
+                  "Property": "Potential Impact"
+                }
+              },
+              "queryRef": "F2 Findings.Potential Impact",
+              "nativeQueryRef": "Potential Impact",
+              "displayName": "Potential Impact"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F2 Findings"
+                    }
+                  },
+                  "Property": "Proposed Treatment"
+                }
+              },
+              "queryRef": "F2 Findings.Proposed Treatment",
+              "nativeQueryRef": "Proposed Treatment",
+              "displayName": "Proposed Treatment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F2 Findings"
+                    }
+                  },
+                  "Property": "Treatment Rationale"
+                }
+              },
+              "queryRef": "F2 Findings.Treatment Rationale",
+              "nativeQueryRef": "Treatment Rationale",
+              "displayName": "Treatment Rationale"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "F2 Findings"
+                    }
+                  },
+                  "Property": "Further Verification"
+                }
+              },
+              "queryRef": "F2 Findings.Further Verification",
+              "nativeQueryRef": "Further Verification",
+              "displayName": "Further Verification"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Data Quality Findings | full raw baseline; evidence-based proposals, not completed cleaning'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152B49'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3EAF3'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

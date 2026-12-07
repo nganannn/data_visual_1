@@ -1,0 +1,41 @@
+table 'DQ Missing Profile'
+	lineageTag: 33bf47d2-dc01-46a4-8661-f8c8ad4983ab
+
+	measure 'DQ Missing Profile | Value' = SUM('DQ Missing Profile'[Value])
+		formatString: #,0
+		lineageTag: e904bb9f-ac0b-4294-a5d6-a50e0ac8c161
+
+	column Category
+		dataType: string
+		lineageTag: d439b159-5340-4b17-9447-eb22613a18d5
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: Sort
+
+	column Value
+		dataType: double
+		lineageTag: 55f7cf7c-6522-444d-b13a-3503a4bc0817
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sort
+		dataType: double
+		isHidden
+		lineageTag: c8c2fc75-f35b-4f22-821c-21020512666a
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DQ Missing Profile' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_diagnostics/DQ_Missing_Profile.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Category", type text}, {"Value", type number}, {"Sort", type number}}, "en-US")
+				in Typed

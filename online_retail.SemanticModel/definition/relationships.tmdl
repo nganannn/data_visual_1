@@ -1,0 +1,5 @@
+relationship e5aefb12-12bc-4347-82be-e18034db9d71
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Online Retail'.InvoiceDate
+	toColumn: LocalDateTable_0b7271ee-e540-41fe-8184-50fc127fffb9.Date
+

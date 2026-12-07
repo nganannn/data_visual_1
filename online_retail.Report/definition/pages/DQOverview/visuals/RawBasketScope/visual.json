@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "RawBasketScope",
+  "position": {
+    "x": 24,
+    "y": 2140,
+    "width": 1392,
+    "height": 90,
+    "z": 200,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Page 1 đếm StockCode (SKU) gốc trong dữ liệu chưa làm sạch; phân bố giỏ tôn trọng bộ lọc tháng/quốc gia. Page 3 đếm ProductGroupID sau lọc giao dịch và gộp SKU cùng chức năng: 19.773 hóa đơn, 594 định danh. Hai chỉ tiêu khác đơn vị và khác tập hóa đơn; không so sánh trực tiếp số SKU với số loại.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#62748B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+/// Validated File 04 RQ1 baseline. Invoice population and type IDs originate in Files 02â€“03. Not related to the raw data-quality tables.
+table 'RQ1 Products'
+	lineageTag: e137ec5e-9f09-4563-a1a6-6d3c3f6d1173
+
+	measure 'RQ1 Product Invoices' = MAX('RQ1 Products'[InvoiceFrequency])
+		formatString: #,0
+		displayFolder: RQ1 / Page 3
+		lineageTag: ae12f4c7-96cf-46bf-9729-2e542b3cfbe7
+
+	measure 'RQ1 Product Share' = DIVIDE([RQ1 Product Invoices],[RQ1 Invoices])
+		formatString: 0.00%
+		displayFolder: RQ1 / Page 3
+		lineageTag: 0f80aaa6-638c-4631-8c8b-d1fadba2a440
+
+	measure 'RQ1 Top 15 Product Invoices' = IF(MAX('RQ1 Products'[PopularityRank]) <= 15, [RQ1 Product Invoices])
+		formatString: #,0
+		displayFolder: RQ1 / Page 3
+		lineageTag: fe14372d-9f9d-4ba0-9ce1-45d31ba222a8
+
+	column ProductGroupID
+		dataType: string
+		lineageTag: 935501de-c19c-4979-bf0a-84ce0b1acffd
+		summarizeBy: none
+		sourceColumn: ProductGroupID
+
+	column ProductGroup
+		dataType: string
+		lineageTag: af278177-6171-4475-9e16-9e865f5d82e3
+		summarizeBy: none
+		sourceColumn: ProductGroup
+
+	column InvoiceFrequency
+		dataType: int64
+		lineageTag: c688ead5-5a61-46e5-bf5e-a858ac2485e2
+		summarizeBy: none
+		sourceColumn: InvoiceFrequency
+
+	column InvoiceShare
+		dataType: double
+		lineageTag: 56fcc493-374d-4378-ab93-60a6e056e4a5
+		summarizeBy: none
+		sourceColumn: InvoiceShare
+
+	column IsTypeVerified
+		dataType: boolean
+		lineageTag: 93f53ec5-6f07-4018-893a-d2736a39fe53
+		summarizeBy: none
+		sourceColumn: IsTypeVerified
+
+	column PopularityRank
+		dataType: int64
+		lineageTag: 5c80d867-eb0c-4c17-aa56-db4fa1fea380
+		summarizeBy: none
+		sourceColumn: PopularityRank
+
+	column TypeStatus
+		dataType: string
+		lineageTag: 092c2a64-f7bc-4003-9e25-06086ec9f0a8
+		summarizeBy: none
+		sourceColumn: TypeStatus
+
+	partition 'RQ1 Products' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_rq1/product_frequency.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ProductGroupID", type text}, {"ProductGroup", type text}, {"InvoiceFrequency", Int64.Type}, {"InvoiceShare", type number}, {"IsTypeVerified", type logical}}, "en-US"),
+				    Ranked = Table.AddIndexColumn(Typed, "PopularityRank", 1, 1, Int64.Type),
+				    Final = Table.AddColumn(Ranked, "TypeStatus", each if [IsTypeVerified] then "Identified type" else "Unresolved type", type text)
+				in Final
+

@@ -1,0 +1,41 @@
+table 'DQ Basket Distribution'
+	lineageTag: c5f9b5da-fa54-4363-825d-7320e4890105
+
+	measure 'DQ Basket Distribution | Value' = SUM('DQ Basket Distribution'[Value])
+		formatString: #,0
+		lineageTag: 9ff5688d-0053-4bee-af1c-14e5fa46ddd3
+
+	column Category
+		dataType: string
+		lineageTag: 6d776483-d7b0-40ed-9dbc-e565183ee8bf
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: Sort
+
+	column Value
+		dataType: double
+		lineageTag: 71fb0682-ada2-4a84-ac6c-f6dd87d6db4b
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sort
+		dataType: double
+		isHidden
+		lineageTag: 28ffcbf5-8a6f-4184-badb-682b3f400faa
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DQ Basket Distribution' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_diagnostics/DQ_Basket_Distribution.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Category", type text}, {"Value", type number}, {"Sort", type number}}, "en-US")
+				in Typed

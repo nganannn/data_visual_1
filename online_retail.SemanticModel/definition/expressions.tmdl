@@ -1,0 +1,6 @@
+/// Thư mục gốc dự án; đổi khi chuyển máy, không thêm dấu gạch cuối.
+expression ProjectRoot = "C:\Users\XPS\Desktop\data_visual_1" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1822898d-d978-41ae-8415-084b38860781
+
+	annotation PBI_ResultType = Text
+

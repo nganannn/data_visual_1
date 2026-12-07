@@ -1,0 +1,3546 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "DQIssues",
+  "displayName": "Page 2 – Data Quality Assessment",
+  "displayOption": "FitToWidth",
+  "width": 1440,
+  "height": 3860,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F1F5FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "CancellationTrend",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CancellationTrend",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI0",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI1",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "CodeKPI2",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DescriptionChart",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI0",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI1",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI2",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DQKPI3",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateChart",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "DuplicateExamples",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePriceChart",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ExtremePrices",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "FindingsChart",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI0",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI1",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI2",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "IssueKPI3",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRates",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "MissingRows",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "PriceHistogram",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "QuantityHistogram",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI0",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI1",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RepeatKPI2",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "StockDiagnostics",
+      "target": "Summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "CancellationTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "CodeKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "CodeKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "CodeKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "DescriptionChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "DQKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "DQKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "DQKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "DQKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "DuplicateChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "DuplicateExamples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "ExtremePriceChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "ExtremePrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "FindingsChart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "IssueKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "IssueKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "IssueKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "IssueKPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "MissingRates",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "MissingRows",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "PriceHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "QuantityHistogram",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "RepeatKPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "RepeatKPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "RepeatKPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "Summary",
+      "target": "StockDiagnostics",
+      "type": "NoFilter"
+    }
+  ]
+}

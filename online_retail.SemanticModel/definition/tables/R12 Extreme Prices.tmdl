@@ -1,0 +1,55 @@
+table 'R12 Extreme Prices'
+	lineageTag: 5c04e49f-d72f-42ec-9a32-e8827f3e1777
+
+	column InvoiceNo
+		dataType: string
+		lineageTag: 918de71d-791c-48eb-925f-2e7cfd557ee3
+		summarizeBy: none
+		sourceColumn: [InvoiceNo]
+
+	column StockCode
+		dataType: string
+		lineageTag: a352bff8-aa8f-45c9-8163-aa24605d6afc
+		summarizeBy: none
+		sourceColumn: [StockCode]
+
+	column Description
+		dataType: string
+		lineageTag: 5d69b886-a164-4059-a5c5-aa36ac24d6d7
+		summarizeBy: none
+		sourceColumn: [Description]
+
+	column Quantity
+		dataType: int64
+		lineageTag: 35056b40-9e76-41c9-9210-cc5dbee442e0
+		summarizeBy: none
+		sourceColumn: [Quantity]
+
+	column InvoiceDate
+		dataType: dateTime
+		lineageTag: 860c5c80-0a4f-4708-85b3-f2824a7b515d
+		summarizeBy: none
+		sourceColumn: [InvoiceDate]
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 1cbbfc97-429f-4b3b-9284-30911a346c28
+		summarizeBy: none
+		sourceColumn: [UnitPrice]
+
+	column CustomerID
+		dataType: int64
+		lineageTag: 3d324438-fbcd-41fc-b50f-8b3220ed4d3a
+		summarizeBy: none
+		sourceColumn: [CustomerID]
+
+	column Country
+		dataType: string
+		lineageTag: 1c7d24f0-bcb3-4337-a9b0-0d4dae6c175e
+		summarizeBy: none
+		sourceColumn: [Country]
+
+	partition 'R12 Extreme Prices' = calculated
+		mode: import
+		source = VAR S=SELECTCOLUMNS('Online Retail',"InvoiceNo",'Online Retail'[InvoiceNo],"StockCode",'Online Retail'[StockCode],"Description",'Online Retail'[Description],"Quantity",'Online Retail'[Quantity],"InvoiceDate",'Online Retail'[InvoiceDate],"UnitPrice",'Online Retail'[UnitPrice],"CustomerID",'Online Retail'[CustomerID],"Country",'Online Retail'[Country]) RETURN TOPN(20,S,ABS([UnitPrice]),DESC,[InvoiceNo],ASC,[StockCode],ASC,[Description],ASC,[Quantity],ASC,[InvoiceDate],ASC,[UnitPrice],ASC,[CustomerID],ASC,[Country],ASC)
+

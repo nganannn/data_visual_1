@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "AuditScope",
+  "position": {
+    "x": 24,
+    "y": 3768,
+    "width": 1392,
+    "height": 70,
+    "z": 200,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "RowsAffected = dòng bị loại hoặc tên được thay; RowsRemoved = dòng thực sự xóa. Không cộng các điều kiện EDA vì có thể chồng lấp. Audit dùng toàn dữ liệu, không chịu slicer. EDA kiểm tra 10 mã dịch vụ; pipeline thực tế loại 18 mã gồm cả voucher và mã vận chuyển bổ sung.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#62748B"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

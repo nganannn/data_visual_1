@@ -1,0 +1,25 @@
+/// Khoảng số StockCode khác nhau trong hóa đơn gốc; measure tôn trọng bộ lọc tháng/quốc gia.
+table 'EDA Basket Bins'
+	lineageTag: 54da08d4-c449-41f2-b43e-1c9c356a1010
+
+	column 'Basket Range'
+		isNameInferred
+		sourceColumn: [Basket Range]
+		sortByColumn: Sort
+
+	column 'Min SKUs'
+		isNameInferred
+		sourceColumn: [Min SKUs]
+
+	column 'Max SKUs'
+		isNameInferred
+		sourceColumn: [Max SKUs]
+
+	column Sort
+		isNameInferred
+		sourceColumn: [Sort]
+
+	partition 'EDA Basket Bins' = calculated
+		mode: import
+		source = DATATABLE("Basket Range", STRING, "Min SKUs", INTEGER, "Max SKUs", INTEGER, "Sort", INTEGER, {{"1 SKU",1,1,1},{"2–5 SKUs",2,5,2},{"6–10 SKUs",6,10,3},{"11–20 SKUs",11,20,4},{"21–50 SKUs",21,50,5},{"51–100 SKUs",51,100,6},{">100 SKUs",101,1000000,7}})
+

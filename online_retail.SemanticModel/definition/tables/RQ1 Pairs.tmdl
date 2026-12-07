@@ -1,0 +1,143 @@
+/// Validated File 04 RQ1 baseline. Invoice population and type IDs originate in Files 02â€“03. Not related to the raw data-quality tables.
+table 'RQ1 Pairs'
+	lineageTag: 04e441c1-8c75-4740-912f-25b3a210efa5
+
+	measure 'RQ1 CoCount' = SELECTEDVALUE('RQ1 Pairs'[CoCount])
+		formatString: #,0
+		displayFolder: RQ1 / Page 3
+		lineageTag: 3861f5cc-7b8e-427d-b48e-b8f48f8557d5
+
+	measure 'RQ1 Support' = SELECTEDVALUE('RQ1 Pairs'[Support])
+		formatString: 0.00%
+		displayFolder: RQ1 / Page 3
+		lineageTag: ce028bba-ec95-4a0b-be31-46dc42e2e6bd
+
+	measure 'RQ1 Confidence A to B' = SELECTEDVALUE('RQ1 Pairs'[Confidence_A_to_B])
+		formatString: 0.00%
+		displayFolder: RQ1 / Page 3
+		lineageTag: a4030332-9e01-47af-ba33-0fcb9c73f609
+
+	measure 'RQ1 Confidence B to A' = SELECTEDVALUE('RQ1 Pairs'[Confidence_B_to_A])
+		formatString: 0.00%
+		displayFolder: RQ1 / Page 3
+		lineageTag: 2f406fa7-a919-4dfd-902e-50110641471e
+
+	measure 'RQ1 Lift' = SELECTEDVALUE('RQ1 Pairs'[Lift])
+		formatString: 0.000
+		displayFolder: RQ1 / Page 3
+		lineageTag: d1758456-8930-42b5-95a5-1946654612a2
+
+	measure 'RQ1 Jaccard' = SELECTEDVALUE('RQ1 Pairs'[Jaccard])
+		formatString: 0.000
+		displayFolder: RQ1 / Page 3
+		lineageTag: 6d6fa28a-e627-46fb-b8e4-36747ad35ff0
+
+	measure 'RQ1 Top 20 CoCount' = IF(MAX('RQ1 Pairs'[CoCountRank]) <= 20, [RQ1 CoCount])
+		formatString: #,0
+		displayFolder: RQ1 / Page 3
+		lineageTag: 0f7bc1f6-17fa-48a4-9b65-f2368e680c9b
+
+	column ProductGroupID_A
+		dataType: string
+		lineageTag: 400f1d96-5e92-409f-a96b-cb58115fae83
+		summarizeBy: none
+		sourceColumn: ProductGroupID_A
+
+	column ProductGroupID_B
+		dataType: string
+		lineageTag: f241ceae-c063-4629-9273-eeadca60aa21
+		summarizeBy: none
+		sourceColumn: ProductGroupID_B
+
+	column CoCount
+		dataType: int64
+		lineageTag: 99b6811f-3fb8-420c-ac25-ba0c3a3ba893
+		summarizeBy: none
+		sourceColumn: CoCount
+
+	column Jaccard
+		dataType: double
+		lineageTag: 833d9b0c-d4b1-4b43-8dbf-d8dfa13bc7c8
+		summarizeBy: none
+		sourceColumn: Jaccard
+
+	column Lift
+		dataType: double
+		lineageTag: d917beef-eb9a-4595-bdf3-68591d53b06c
+		summarizeBy: none
+		sourceColumn: Lift
+
+	column ProductGroup_A
+		dataType: string
+		lineageTag: b70eacf4-7752-4d58-a58e-b1d29510f0ca
+		summarizeBy: none
+		sourceColumn: ProductGroup_A
+
+	column ProductGroup_B
+		dataType: string
+		lineageTag: 3c77d0d7-1d40-43e2-a48d-4b6c2bfff0e2
+		summarizeBy: none
+		sourceColumn: ProductGroup_B
+
+	column Support
+		dataType: double
+		lineageTag: b0867d00-998a-4057-acec-bab59153202f
+		summarizeBy: none
+		sourceColumn: Support
+
+	column Confidence_A_to_B
+		dataType: double
+		lineageTag: a65871fd-ee53-4c66-afce-5aefdbd577df
+		summarizeBy: none
+		sourceColumn: Confidence_A_to_B
+
+	column Confidence_B_to_A
+		dataType: double
+		lineageTag: 9e29a00b-c0ca-4984-95d2-94e1cb3f34a4
+		summarizeBy: none
+		sourceColumn: Confidence_B_to_A
+
+	column IsTypeVerified_A
+		dataType: boolean
+		lineageTag: 7d4d7705-03cf-4847-aa2d-132432c5444e
+		summarizeBy: none
+		sourceColumn: IsTypeVerified_A
+
+	column IsTypeVerified_B
+		dataType: boolean
+		lineageTag: bf8cd255-db66-461d-8e35-79f489edfb22
+		summarizeBy: none
+		sourceColumn: IsTypeVerified_B
+
+	column CoCountRank
+		dataType: int64
+		lineageTag: 5dcd1828-9b39-4cb2-be38-1c856bc8007c
+		summarizeBy: none
+		sourceColumn: CoCountRank
+
+	column PairLabel
+		dataType: string
+		lineageTag: af18dd40-4286-4ab8-b13e-08ed6c490a50
+		summarizeBy: none
+		sourceColumn: PairLabel
+
+	column TypeStatus
+		dataType: string
+		lineageTag: 1b0a9219-a472-42e6-a272-a6e793bde868
+		summarizeBy: none
+		sourceColumn: TypeStatus
+
+	partition 'RQ1 Pairs' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_rq1/pair_metrics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ProductGroupID_A", type text}, {"ProductGroupID_B", type text}, {"CoCount", Int64.Type}, {"Jaccard", type number}, {"Lift", type number}, {"ProductGroup_A", type text}, {"ProductGroup_B", type text}, {"Support", type number}, {"Confidence_A_to_B", type number}, {"Confidence_B_to_A", type number}, {"IsTypeVerified_A", type logical}, {"IsTypeVerified_B", type logical}}, "en-US"),
+				    Ranked = Table.AddIndexColumn(Typed, "CoCountRank", 1, 1, Int64.Type),
+				    Labels = Table.AddColumn(Ranked, "PairLabel", each [ProductGroup_A] & " + " & [ProductGroup_B], type text),
+				    Final = Table.AddColumn(Labels, "TypeStatus", each if [IsTypeVerified_A] and [IsTypeVerified_B] then "Identified types" else "Contains unresolved type", type text)
+				in Final
+
+	annotation PBI_ResultType = Table
+

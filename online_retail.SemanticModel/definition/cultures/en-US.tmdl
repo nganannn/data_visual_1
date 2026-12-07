@@ -1,0 +1,745 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "online_retail.eda_market_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Online Retail",
+			          "ConceptualProperty": "EDA Market Group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Thị trường": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "online_retail.dq_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Online Retail",
+			          "ConceptualProperty": "DQ Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Dòng hàng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "DQ Rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "online_retail.dq_unique_invoices": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Online Retail",
+			          "ConceptualProperty": "DQ Unique Invoices"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DQ Unique Invoices": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "online_retail.dq_unique_customers": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Online Retail",
+			          "ConceptualProperty": "DQ Unique Customers"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DQ Unique Customers": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "online_retail.dq_unique_products": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Online Retail",
+			          "ConceptualProperty": "DQ Unique Products"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DQ Unique Products": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "online_retail.dq_unique_countries": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Online Retail",
+			          "ConceptualProperty": "DQ Unique Countries"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DQ Unique Countries": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "online_retail.dq_net_revenue": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Online Retail",
+			          "ConceptualProperty": "DQ Net Revenue"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DQ Net Revenue": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Doanh thu ròng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_monthly_profile.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Monthly Profile",
+			          "ConceptualProperty": "Category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tháng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_monthly_profile.dq_monthly_profile__value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Monthly Profile",
+			          "ConceptualProperty": "DQ Monthly Profile | Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hóa đơn": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_monthly_profile.dq_monthly_profile__lines": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Monthly Profile",
+			          "ConceptualProperty": "DQ Monthly Profile | Lines"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Dòng hàng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "localdatetable_0b7271eee54041fe818450fc127fffb9.date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "LocalDateTable_0b7271ee-e540-41fe-8184-50fc127fffb9",
+			          "ConceptualProperty": "Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ngày": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_duplicate_profile.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Duplicate Profile",
+			          "ConceptualProperty": "Category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_duplicate_profile.dq_duplicate_profile__value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Duplicate Profile",
+			          "ConceptualProperty": "DQ Duplicate Profile | Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số lượng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_price_profile.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Price Profile",
+			          "ConceptualProperty": "Category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_price_profile.dq_price_profile__value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Price Profile",
+			          "ConceptualProperty": "DQ Price Profile | Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số lượng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_quantity_profile.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Quantity Profile",
+			          "ConceptualProperty": "Category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_quantity_profile.dq_quantity_profile__value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Quantity Profile",
+			          "ConceptualProperty": "DQ Quantity Profile | Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số lượng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_stock_profile.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Stock Profile",
+			          "ConceptualProperty": "Category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_stock_profile.dq_stock_profile__value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Stock Profile",
+			          "ConceptualProperty": "DQ Stock Profile | Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số lượng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_extreme_baskets.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Extreme Baskets",
+			          "ConceptualProperty": "Category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_extreme_baskets.dq_extreme_baskets__value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Extreme Baskets",
+			          "ConceptualProperty": "DQ Extreme Baskets | Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số lượng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_extreme_baskets.dq_extreme_baskets__units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Extreme Baskets",
+			          "ConceptualProperty": "DQ Extreme Baskets | Units"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Units": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_extreme_baskets.dq_extreme_baskets__revenue": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Extreme Baskets",
+			          "ConceptualProperty": "DQ Extreme Baskets | Revenue"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Revenue": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_extreme_baskets.dq_extreme_baskets__lines": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Extreme Baskets",
+			          "ConceptualProperty": "DQ Extreme Baskets | Lines"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lines": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_candidate_pairs.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Candidate Pairs",
+			          "ConceptualProperty": "Category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_candidate_pairs.dq_candidate_pairs__value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Candidate Pairs",
+			          "ConceptualProperty": "DQ Candidate Pairs | Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số lượng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_candidate_pairs.dq_candidate_pairs__support": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Candidate Pairs",
+			          "ConceptualProperty": "DQ Candidate Pairs | Support"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Support": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_candidate_pairs.dq_candidate_pairs__lift": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Candidate Pairs",
+			          "ConceptualProperty": "DQ Candidate Pairs | Lift"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lift": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_candidate_pairs.dq_candidate_pairs__confidenceab": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Candidate Pairs",
+			          "ConceptualProperty": "DQ Candidate Pairs | ConfidenceAB"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ConfidenceAB": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_candidate_pairs.dq_candidate_pairs__confidenceba": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Candidate Pairs",
+			          "ConceptualProperty": "DQ Candidate Pairs | ConfidenceBA"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ConfidenceBA": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_basket_kpis.basket_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Basket KPIs",
+			          "ConceptualProperty": "Basket Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "GIỎ HÀNG CÓ QUANTITY / PRICE >0": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_basket_kpis.mean_products": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Basket KPIs",
+			          "ConceptualProperty": "Mean Products"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SẢN PHẨM PHÂN BIỆT TRUNG BÌNH / GIỎ": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_basket_distribution.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Basket Distribution",
+			          "ConceptualProperty": "Category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dq_basket_distribution.dq_basket_distribution__value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DQ Basket Distribution",
+			          "ConceptualProperty": "DQ Basket Distribution | Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số lượng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

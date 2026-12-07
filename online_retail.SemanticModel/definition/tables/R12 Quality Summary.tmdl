@@ -1,0 +1,25 @@
+table 'R12 Quality Summary'
+	lineageTag: 1f4b65ae-1f15-4981-b0bb-150a4e44fa38
+
+	column 'Data Issue'
+		dataType: string
+		lineageTag: b528a512-185d-460e-9a40-04ccfffe3ae0
+		summarizeBy: none
+		sourceColumn: [Data Issue]
+
+	column 'Potential Impact'
+		dataType: string
+		lineageTag: 7200ec9a-b6f7-451c-b97f-f19c173836fb
+		summarizeBy: none
+		sourceColumn: [Potential Impact]
+
+	column 'Proposed Treatment'
+		dataType: string
+		lineageTag: a179988e-7b64-499d-a2b3-0e2955c08a7f
+		summarizeBy: none
+		sourceColumn: [Proposed Treatment]
+
+	partition 'R12 Quality Summary' = calculated
+		mode: import
+		source = DATATABLE("Data Issue",STRING,"Potential Impact",STRING,"Proposed Treatment",STRING,{{"Missing CustomerID","Customer identity and RFM coverage","Keep anonymous sales; exclude only from customer-level work if required"},{"Missing Description","Product labels and interpretation","Review StockCode mapping; propose a fill only after validation"},{"Cancellation rows","Signed revenue and apparent purchase frequency","Retain; propose separate sales and cancellation views"},{"Negative quantity rows","Returns, adjustments and net demand","Retain; investigate transaction type and matching reversals"},{"Zero quantity rows","Possible non-sales records","Retain and review source context"},{"Zero UnitPrice rows","Revenue and unit-demand interpretation","Retain; investigate free items and stock adjustments"},{"Negative UnitPrice rows","Accounting entries or unusual prices","Retain; review bad debt and other adjustments"},{"Exact duplicate excess","Possible inflation of counts and revenue","Review source line identity before proposing deduplication"},{"Repeated invoice-product rows","Multiple lines for one product in an invoice","Do not equate with exact duplicates; inspect quantities and prices"},{"Special service/accounting codes","Merchandise versus fees and adjustments","Review code semantics; alphanumeric does not mean invalid"},{"Outlier candidates","Sensitivity of revenue and quantity summaries","Review abs quantity >10000 OR abs price >1000 OR abs line revenue >1000; no automatic removal"}})
+

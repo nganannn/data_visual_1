@@ -1,0 +1,53 @@
+table 'DQ Monthly Profile'
+	lineageTag: e6f3348b-2f49-4581-863d-d921759689fb
+
+	measure 'DQ Monthly Profile | Value' = SUM('DQ Monthly Profile'[Value])
+		formatString: #,0
+		lineageTag: 4e528a89-6c35-4585-ab32-cb42c09c6cd5
+
+	measure 'DQ Monthly Profile | Lines' = SUM('DQ Monthly Profile'[Lines])
+		formatString: #,0
+		lineageTag: 70507350-1441-43ec-8052-206395cd4291
+
+	column Category
+		dataType: string
+		lineageTag: 23a1ec23-ee15-42a0-a8a0-646f04f8fe80
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: Sort
+
+	column Value
+		dataType: double
+		lineageTag: baa2cbd9-b7d0-4919-a7f9-ca4bbc4ffa49
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lines
+		dataType: double
+		lineageTag: eebafab8-118e-4adb-8716-99ebd5dbe11b
+		summarizeBy: sum
+		sourceColumn: Lines
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sort
+		dataType: double
+		isHidden
+		lineageTag: c2697390-4855-44cc-a918-df9de5f5f2cf
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DQ Monthly Profile' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_diagnostics/DQ_Monthly_Profile.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Category", type text}, {"Value", type number}, {"Lines", type number}, {"Sort", type number}}, "en-US")
+				in Typed

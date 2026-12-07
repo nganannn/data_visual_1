@@ -1,0 +1,1236 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "DQRevenue",
+  "displayName": "Page 3 – RQ1 Purchasing Patterns",
+  "displayOption": "FitToWidth",
+  "width": 1440,
+  "height": 2878,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F1F5FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "RQ1Header",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Header",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Scope",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI0",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI1",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI2",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI3",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI4",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1KPI5",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1BasketDistribution",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopProducts",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1TopPairs",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1SupportLift",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Heatmap",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1PairMetrics",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Findings",
+      "target": "RQ1Notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1Header",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1Scope",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1KPI0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1KPI1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1KPI2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1KPI3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1KPI4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1KPI5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1BasketDistribution",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1TopProducts",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1TopPairs",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1SupportLift",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1Heatmap",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1PairMetrics",
+      "type": "NoFilter"
+    },
+    {
+      "source": "RQ1Notes",
+      "target": "RQ1Findings",
+      "type": "NoFilter"
+    }
+  ]
+}

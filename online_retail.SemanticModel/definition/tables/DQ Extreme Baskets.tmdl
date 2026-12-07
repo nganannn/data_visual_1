@@ -1,0 +1,75 @@
+table 'DQ Extreme Baskets'
+	lineageTag: 2b4116bc-550f-480d-bfff-c404063dc522
+
+	measure 'DQ Extreme Baskets | Value' = SUM('DQ Extreme Baskets'[Value])
+		formatString: #,0
+		lineageTag: 7ca7b33f-8526-478b-ac65-bb2f4138f82f
+
+	measure 'DQ Extreme Baskets | Lines' = SUM('DQ Extreme Baskets'[Lines])
+		formatString: #,0
+		lineageTag: d3e023f1-eba8-432f-940c-a9e3c17699f8
+
+	measure 'DQ Extreme Baskets | Units' = SUM('DQ Extreme Baskets'[Units])
+		formatString: #,0
+		lineageTag: d296a2a4-696e-485c-87cc-0718c5b8a8fc
+
+	measure 'DQ Extreme Baskets | Revenue' = SUM('DQ Extreme Baskets'[Revenue])
+		formatString: 0.00
+		lineageTag: 1484c765-ac30-4f11-a3f0-b0b9efd75218
+
+	column Category
+		dataType: string
+		lineageTag: ac2d2424-02c9-4e50-9747-e6a22aec5238
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: Sort
+
+	column Value
+		dataType: double
+		lineageTag: c0e08c82-3ff6-441d-a97b-c7ad65d39811
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lines
+		dataType: double
+		lineageTag: b00a9567-f686-485e-89ef-a4fef5ebd4d4
+		summarizeBy: sum
+		sourceColumn: Lines
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Units
+		dataType: double
+		lineageTag: 67687a36-b19e-4c68-b998-0d0597beac18
+		summarizeBy: sum
+		sourceColumn: Units
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Revenue
+		dataType: double
+		lineageTag: b4fa22e4-2314-4db3-88ba-acc227256f9d
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+	column Sort
+		dataType: double
+		isHidden
+		lineageTag: 98efd676-1102-4337-8d55-cf69882f6cc1
+		summarizeBy: sum
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'DQ Extreme Baskets' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "/data/powerbi_diagnostics/DQ_Extreme_Baskets.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Category", type text}, {"Value", type number}, {"Lines", type number}, {"Units", type number}, {"Revenue", type number}, {"Sort", type number}}, "en-US")
+				in Typed
