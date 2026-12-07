@@ -340,12 +340,14 @@ def make_graph(c,t,weight,ctx=None):
 
 def vector(partition, ids):
     assignments = {node: i for i, community in enumerate(partition) for node in community}
-    assert len(assignments) == sum(map(len, partition)) == len(ids)
-    assert set(assignments) == set(ids)
+    assert len(assignments) == sum(map(len, partition)), "Partition contains duplicate nodes."
+    assert len(ids) == len(set(ids)), "Evaluation nodes contain duplicates."
+    assert set(ids).issubset(assignments), "Partition is missing evaluation nodes."
     return np.array([assignments[node] for node in ids], dtype=int)
 
 
 def partition_metrics(g, p):
+    assert {node for community in p for node in community} == set(g)
     vector(p, context()["ids"])
     active = {n for n, degree in g.degree() if degree > 0}
     sizes = [len(c) for c in p]
@@ -489,7 +491,10 @@ def run_stage(name, workers=4, shard=None, shards=1):
         write_json(OUT / f"logs/{name.lower()}_progress.json", completed)
         print(f"{name}: {len(completed)}/15 graph configurations finished.", flush=True)
     if any(r["Status"] == "FAILED" for r in completed):
-        print("Some configurations failed; see failure logs. No observations were fabricated.", flush=True)
+        failed = [r for r in completed if r["Status"] == "FAILED"]
+        first = failed[0]
+        raise RuntimeError(f"{name}: {len(failed)} configuration(s) failed. "
+                           f"{first['Config']}: {first['Reason']}. See failure logs.")
     return completed
 
 

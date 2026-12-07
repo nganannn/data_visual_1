@@ -1,0 +1,4 @@
+﻿Weight,Nodes,Edges,Density,ConnectedComponents,LargestConnectedComponent,IsolatedNodes
+CoCount,594,136667,0.7759835567592734,4,591,3
+Jaccard,594,136667,0.7759835567592734,4,591,3
+Lift,594,136667,0.7759835567592734,4,591,3

@@ -1,0 +1,6 @@
+﻿Step,Issue,Rule,RowsBefore,RowsAffected,RowsRemoved,RowsAfter,InvoicesAfter
+1,Cancelled invoices,Remove C-prefixed invoices,541909,9288,9288,532621,22064
+2,Nonpositive quantities,Keep Quantity > 0,532621,1336,1336,531285,20728
+3,Nonpositive prices,Keep UnitPrice > 0,531285,1181,1181,530104,19960
+4,Non-product codes,Remove the specified service and voucher codes,530104,2437,2437,527667,19773
+5,Description variants,Use the most frequent nonblank name per StockCode,527667,131078,0,527667,19773

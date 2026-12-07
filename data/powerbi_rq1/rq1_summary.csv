@@ -1,0 +1,2 @@
+﻿Invoices,ProductTypes,ObservedPairs,MeanBasketSize,MedianBasketSize,MaximumBasketSize,SingletonInvoices,InvoicesAbove100Types,UnresolvedTypes,PairsWithUnresolvedTypes,SourceSHA256
+19773,594,136667,15.042027006524048,10.0,308,2074,278,27,8503,ed81cd2030bac47406f48ac3e5a784e166c70d40cf1d171e9dad526e46fece99
