@@ -1,0 +1,10 @@
+{
+  "existing_output_before_run": false,
+  "rows": 517198,
+  "stockcodes": 3905,
+  "groups": 594,
+  "unresolved": 27,
+  "assert_frame_equal": "passed",
+  "identical_serialized_bytes": "passed",
+  "sha256": "ccbd906191cf108ccaeb7bd5fd15899bdf8112d1be19694360b4e4f156a14cad"
+}
